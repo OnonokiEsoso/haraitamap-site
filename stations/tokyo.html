@@ -3,12 +3,16 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>東京駅｜腹痛持ちのための駅トイレマップ</title>
+<title>東京駅のトイレ｜丸の内・八重洲・新幹線の改札内外と行き方｜腹痛マップ</title>
 <link rel="icon" type="image/png" sizes="48x48" href="../favicon-48x48.png" />
 <link rel="shortcut icon" href="../favicon-48x48.png" />
 <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png" />
 <link rel="icon" type="image/png" sizes="512x512" href="../favicon-512x512.png" />
-<meta name="description" content="東京駅のトイレ情報ページ。JR東日本・JR東海・東京メトロのトイレについて、場所・行き方・設備・おすすめ度などを掲載しています。" />
+<meta name="description" content="東京駅のトイレを改札内・改札外で絞り込み。丸の内・八重洲の各改札、グランスタ、京葉線・総武線ホーム、新幹線のりかえ口からの行き方と設備を案内します。" />
+<link rel="canonical" href="https://haraitamap.com/stations/tokyo" />
+<meta property="og:url" content="https://haraitamap.com/stations/tokyo" />
+<meta property="og:title" content="東京駅のトイレ｜丸の内・八重洲・新幹線の改札内外と行き方" />
+<meta property="og:description" content="東京駅のトイレを改札内・改札外で絞り込み。丸の内・八重洲の各改札、グランスタ、京葉線・総武線ホーム、新幹線のりかえ口からの行き方と設備を案内します。" />
 <link rel="stylesheet" href="../station-page-garden-v3.css" />
 <link rel="stylesheet" href="../station-route-nav.css" />
 <style>
@@ -170,77 +174,6 @@
     font-weight: 800;
   }
   /* 東京駅：現在地別ジャンプナビ */
-  .station-page-tokyo .tokyo-location-picker {
-    grid-column: 1 / -1;
-    min-width: 0;
-    border: 2px solid #b781dd;
-    background: rgba(255, 253, 247, .84);
-  }
-  .station-page-tokyo .tokyo-location-heading {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 10px 16px;
-    background: #b781dd;
-    color: #fff;
-    font-weight: 800;
-    font-size: .78rem;
-  }
-  .station-page-tokyo .tokyo-location-heading em {
-    flex-shrink: 0;
-    padding: 5px 10px;
-    border: 1px solid currentColor;
-    font-size: .73rem;
-    font-style: normal;
-  }
-  .station-page-tokyo .tokyo-location-body { padding: 20px; }
-  .station-page-tokyo .tokyo-location-heading .tokyo-location-prompt {
-    font-size: 1.04rem;
-    font-weight: 900;
-    line-height: 1.35;
-  }
-  .station-page-tokyo .tokyo-location-body h2 {
-    margin: 0 0 18px;
-    color: #173c31;
-    font-size: clamp(1.15rem, 3vw, 1.45rem);
-  }
-  .station-page-tokyo .tokyo-location-links {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 6px;
-  }
-  .station-page-tokyo .tokyo-location-links a {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    min-height: 44px;
-    padding: 7px 14px;
-    border: 1px solid rgba(23, 60, 49, .35);
-    background: #fffdf7;
-    color: #173c31;
-    font-weight: 750;
-    line-height: 1.4;
-    text-decoration: none;
-    transition: background .15s, border-color .15s;
-  }
-  .station-page-tokyo .tokyo-location-links a:hover,
-  .station-page-tokyo .tokyo-location-links a:focus-visible {
-    background: #e6f0e8;
-    border-color: #173c31;
-  }
-  .station-page-tokyo .tokyo-location-links a span { flex: 0 0 auto; }
-  .station-page-tokyo .container > .card[id^="tokyo-toilet-"] { scroll-margin-top: 125px; }
-  .station-page-tokyo .container > .card[id^="tokyo-toilet-"]:target {
-    outline: 3px solid #b781dd;
-    outline-offset: 3px;
-  }
-  @media (max-width: 520px) {
-    .station-page-tokyo .tokyo-location-body { padding: 16px; }
-    .station-page-tokyo .tokyo-location-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  }
-
   /* 一覧の見出しと操作欄は、従来どおり通常のページフローに置く。
      固定ヘッダーとの重なりやスクロール追従を防止する。 */
   .station-page-tokyo .list-toolbar {
@@ -313,6 +246,7 @@
     .station-page-tokyo .site-header .nav { transition: none; }
   }
 </style>
+<link rel="stylesheet" href="../station-terminal.css" />
 </head>
 <body class="station-page-tokyo">
   <header class="site-header">
@@ -354,7 +288,7 @@
         </div>
         <div class="station-title-copy">
           <p>STATION TOILET GUIDE</p>
-          <h1>東京駅のトイレ案内</h1>
+
           <div class="station-lines" aria-label="主な路線">
             <span>JR在来線</span>
             <span>JR東日本新幹線</span>
@@ -368,8 +302,52 @@
         </a>
       </div>
 
-      <!-- 駅を検索し直すのすぐ下：路線図ナビ -->
-      <section class="station-route-nav" id="station-route-nav" aria-label="沿線の駅のおすすめ度">
+      <section class="terminal-guide" aria-labelledby="guide-title">
+        <h1 id="guide-title">東京駅のトイレ<span>丸の内・八重洲・新幹線</span></h1>
+        <div id="terminal-gates" role="group" aria-label="改札内外で絞り込む"></div>
+        <p class="gate-hint">丸の内南口の改札内は閉鎖中です。<br><a href="#tokyo-toilet-marunouchi-south-outside">改札外は南改札を出て左</a>です。</p>
+        <details class="area-picker">
+          <summary>改札名・路線から探す</summary>
+          <div data-area="inside">
+            <h2>改札内</h2>
+            <nav aria-label="改札内のトイレ">
+              <a href="#tokyo-toilet-yaesu-south">八重洲南口</a>
+              <a href="#tokyo-toilet-yaesu-north">八重洲北口</a>
+              <a href="#tokyo-toilet-marunouchi-north-male">丸の内北口 男子</a>
+              <a href="#tokyo-toilet-marunouchi-north-female">丸の内北口 女子</a>
+              <a href="#tokyo-toilet-yaesu-b1">八重洲地下中央口</a>
+              <a href="#tokyo-toilet-baggage">手荷物預り所</a>
+              <a href="#tokyo-toilet-gransta-1">グランスタ①</a>
+              <a href="#tokyo-toilet-gransta-2">グランスタ②</a>
+              <a href="#tokyo-toilet-marunouchi-b1-inside">丸の内地下北口</a>
+              <a href="#tokyo-toilet-sobu-yokohama">総武線 横浜寄り</a>
+              <a href="#tokyo-toilet-sobu-chiba">総武線 千葉寄り</a>
+              <a href="#tokyo-toilet-keiyo-b2">京葉線 地下2階</a>
+              <a href="#tokyo-toilet-keiyo-b3-soga">京葉線 蘇我寄り</a>
+              <a href="#tokyo-toilet-keiyo-b3-end">京葉線 終端側</a>
+              <a href="#tokyo-toilet-jre-shinkansen-south">JR東日本新幹線 南</a>
+              <a href="#tokyo-toilet-jre-shinkansen-north">JR東日本新幹線 北</a>
+              <a href="#tokyo-toilet-jre-shinkansen-nihombashi">JR東日本新幹線 日本橋口</a>
+              <a href="#tokyo-toilet-jrc-south">東海道新幹線 南</a>
+              <a href="#tokyo-toilet-jrc-central-south-multi">東海道新幹線 中央南口 多機能</a>
+              <a href="#tokyo-toilet-jrc-north">東海道新幹線 北</a>
+              <a href="#tokyo-toilet-jrc-yaesu-north-multi">東海道新幹線 北口 多機能</a>
+              <a href="#tokyo-toilet-jrc-nihombashi">東海道新幹線 日本橋口</a>
+            </nav>
+          </div>
+          <div data-area="outside">
+            <h2>改札外</h2>
+            <nav aria-label="改札外のトイレ">
+              <a href="#tokyo-toilet-marunouchi-south-outside">丸の内南口</a>
+              <a href="#tokyo-toilet-marunouchi-north-outside">丸の内北口</a>
+              <a href="#tokyo-toilet-marunouchi-b1-outside">丸の内地下北口</a>
+              <a href="#tokyo-toilet-metro">丸ノ内線 大手町方面</a>
+            </nav>
+          </div>
+        </details>
+        <details class="route-picker">
+          <summary>沿線の駅と比較する</summary>
+        <section class="station-route-nav" id="station-route-nav" aria-label="沿線の駅のおすすめ度">
         <header class="srn-header">
           <h2 class="srn-heading"><span>駅トイレ</span><span>おすすめ度</span></h2>
           <div class="srn-line-select-wrap">
@@ -388,35 +366,8 @@
           <div class="srn-track" id="srn-track"></div>
         </div>
       </section>
-      <section class="station-overview" aria-label="東京駅の掲載候補概要">
-        <div class="overview-grid">
-          <div class="overview-count"><span>掲載候補</span><strong>25<small>か所</small></strong><p>JR東日本19 / JR東海5 / 東京メトロ1（別に丸の内南口・改札内1か所は閉鎖中）</p></div>
-          <div class="tokyo-location-picker">
-            <div class="tokyo-location-heading"><div><span>まず確認したい候補</span><div class="tokyo-location-prompt">大まかな場所を選択してね</div></div><em>おすすめ</em></div>
-            <div class="tokyo-location-body">
-              <nav class="tokyo-location-links" aria-label="現在地からトイレを探す">
-                <a href="#tokyo-toilet-yaesu-north">JR 八重洲北口 <span aria-hidden="true">→</span></a>
-                <a href="#tokyo-toilet-yaesu-south">JR 八重洲南口 <span aria-hidden="true">→</span></a>
-                <a href="#tokyo-toilet-marunouchi-north-male">JR 丸の内北口 <span aria-hidden="true">→</span></a>
-                <a href="#tokyo-toilet-marunouchi-south-outside">JR 丸の内南口（改札外） <span aria-hidden="true">→</span></a>
-                <a href="#tokyo-toilet-yaesu-b1">JR 八重洲地下中央 <span aria-hidden="true">→</span></a>
-                <a href="#tokyo-toilet-gransta-1">JR グランスタ <span aria-hidden="true">→</span></a>
-                <a href="#tokyo-toilet-marunouchi-b1-inside">JR 丸の内地下北口 <span aria-hidden="true">→</span></a>
-                <a href="#tokyo-toilet-sobu-yokohama">JR 総武地下ホーム <span aria-hidden="true">→</span></a>
-                <a href="#tokyo-toilet-keiyo-b2">JR 京葉線 <span aria-hidden="true">→</span></a>
-                <a href="#tokyo-toilet-jre-shinkansen-north">JR東日本新幹線 北側 <span aria-hidden="true">→</span></a>
-                <a href="#tokyo-toilet-jre-shinkansen-south">JR東日本新幹線 南側 <span aria-hidden="true">→</span></a>
-                <a href="#tokyo-toilet-jre-shinkansen-nihombashi">JR東日本新幹線 日本橋口 <span aria-hidden="true">→</span></a>
-                <a href="#tokyo-toilet-jrc-north">東海道新幹線 北側 <span aria-hidden="true">→</span></a>
-                <a href="#tokyo-toilet-jrc-south">東海道新幹線 南側 <span aria-hidden="true">→</span></a>
-                <a href="#tokyo-toilet-jrc-nihombashi">東海道新幹線 日本橋口 <span aria-hidden="true">→</span></a>
-                <a href="#tokyo-toilet-metro">地下鉄 丸ノ内線 <span aria-hidden="true">→</span></a>
-              </nav>
-            </div>
-          </div>
-        </div>
+        </details>
       </section>
-      <div class="station-alert">丸の内南口の「改札内」トイレは現在閉鎖中です。丸の内南口を出た後の改札外トイレは利用できます。東京メトロ丸ノ内線のトイレは大手町方面改札の外です。</div>
       <div class="list-toolbar" id="toilet-list">
         <div class="list-heading">
           <span class="list-number">01</span>
@@ -1079,10 +1030,7 @@
     };
 
     const stationName = getStationName();
-    const pagePath = location.pathname.includes("/stations/")
-      ? location.pathname.slice(location.pathname.indexOf("/stations/"))
-      : "/stations/" + (location.pathname.split("/").pop() || "TODO.html");
-    const pageUrl = BASE_URL + pagePath;
+    const pageUrl = document.querySelector('link[rel="canonical"]').href;
     const container = document.querySelector("main .container");
     const stationCardsOnPage = Array.from(
       document.querySelectorAll(".container > .card")
@@ -1256,13 +1204,13 @@
           "@type": "ListItem",
           "position": 1,
           "name": "トップページ",
-          "item": BASE_URL + "/index.html"
+          "item": BASE_URL + "/"
         },
         {
           "@type": "ListItem",
           "position": 2,
-          "name": "駅一覧",
-          "item": BASE_URL + "/index.html#stations"
+          "name": "路線別の駅一覧",
+          "item": BASE_URL + "/lines"
         },
         {
           "@type": "ListItem",

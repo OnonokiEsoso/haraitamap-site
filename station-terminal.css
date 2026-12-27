@@ -1,0 +1,85 @@
+/* Tokyo and Ikebukuro only */
+.station-page-tokyo .station-title {
+  width: 100% !important;
+  margin-inline: 0 !important;
+}
+.station-page-tokyo .station-plaque { min-height: 52px !important; }
+.station-page-tokyo .station-research { margin-bottom: 10px !important; }
+.terminal-guide {
+  color: #173c31;
+  background: #fffdf7;
+  border: 1px solid #c8c9bc;
+  border-top: 4px solid #617b5e;
+  padding: 14px 18px 0;
+}
+.terminal-guide h1 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 10px;
+  margin: 0 0 12px;
+  font-size: 1.3rem;
+  line-height: 1.4;
+}
+.terminal-guide h1 span { font: 600 13px/1.5 sans-serif; color: #53654f; }
+#terminal-gates .station-gate-buttons {
+  display: grid !important;
+  grid-template-columns: repeat(3, 1fr);
+  width: 100%;
+}
+#terminal-gates button {
+  min-height: 46px !important;
+  padding: 0 4px !important;
+  font-size: 16px !important;
+  border-radius: 3px;
+}
+.gate-hint {
+  font-size: 15px;
+  line-height: 1.65;
+  margin: 12px 0;
+}
+.gate-hint a { color: #155440; text-decoration: underline; text-underline-offset: 3px; font-weight: 700; }
+.terminal-guide summary {
+  list-style: none;
+  padding: 12px 2px;
+  border-top: 1px solid #d4d6ca;
+  cursor: pointer;
+  font: bold 15px/1.45 sans-serif;
+}
+.terminal-guide summary::-webkit-details-marker { display: none; }
+.terminal-guide summary::after { content: "＋"; float: right; }
+.terminal-guide details[open] > summary::after { content: "−"; }
+.area-picker h2 { margin: 4px 0 8px; font-size: 15px; }
+.area-picker nav {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 142px), 1fr));
+  gap: 6px;
+  margin-bottom: 14px;
+}
+.area-picker a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 6px;
+  border: 1px solid #c2ccbb;
+  color: #173c31;
+  background: #f2f5ed;
+  font: 700 14px/1.45 sans-serif;
+  text-align: center;
+  text-wrap: balance;
+}
+.area-picker a:hover { background: #dee9da; }
+.station-page-tokyo .container > .card[data-ticket-gate] { scroll-margin-top: 78px; }
+.station-page-tokyo .card[data-ticket-gate]:target { outline: 3px solid #a57cc1; }
+.station-page-tokyo [data-ticket-gate][hidden] { display: none !important; }
+@media (max-width: 760px) {
+  .terminal-guide { padding: 12px 12px 0; }
+  .terminal-guide h1 { font-size: 18px; margin-bottom: 10px; }
+  .terminal-guide h1 span { font-size: 12px; }
+  .station-page-tokyo .card .card-body h3 { font-size: 17px; line-height: 1.5; }
+  .station-page-tokyo .card .kv dd { font-size: 15px; line-height: 1.7; }
+  .station-page-tokyo .card .kv dt { font-size: 14px; }
+}
+.station-page-tokyo .card .card-body h3 { text-wrap: balance; }

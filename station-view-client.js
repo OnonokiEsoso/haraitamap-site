@@ -235,6 +235,19 @@
       cards.some((card) => card.dataset.ticketGate === gate)
     );
 
+    const terminal = document.getElementById("terminal-gates");
+    if (terminal) {
+      heading.setAttribute("aria-live", "polite");
+      const route = document.querySelector(".route-picker");
+      route.addEventListener("toggle", () => {
+        const current = route.querySelector(".srn-station.is-current");
+        const track = route.querySelector(".srn-scroll");
+        if (route.open && current && track) {
+          track.scrollLeft = current.offsetLeft + (current.offsetWidth - track.clientWidth) / 2;
+        }
+      });
+    }
+
     let controls = toolbar.querySelector(".station-gate-buttons");
     if (!controls) {
       controls = document.createElement("div");
@@ -242,11 +255,12 @@
       controls.setAttribute("aria-label", "改札内外フィルター");
 
       const gateLabels = {
+        all: "すべて",
         inside: "改札内",
         outside: "改札外"
       };
 
-      availableGates.forEach((gate) => {
+      (terminal ? ["all", ...availableGates] : availableGates).forEach((gate) => {
         const button = document.createElement("button");
         button.type = "button";
         button.dataset.gate = gate;
@@ -255,7 +269,7 @@
         controls.appendChild(button);
       });
 
-      sortControls.insertAdjacentElement("afterbegin", controls);
+      (terminal || sortControls).prepend(controls);
     }
 
     const buttons = Array.from(controls.querySelectorAll("button[data-gate]"));
@@ -263,7 +277,9 @@
 
     const sync = () => {
       buttons.forEach((button) => {
-        const active = selected.has(button.dataset.gate);
+        const active = terminal && selected.size === availableGates.length
+          ? button.dataset.gate === "all"
+          : selected.has(button.dataset.gate);
         button.setAttribute("aria-pressed", active ? "true" : "false");
         button.style.background = active ? "#173c31" : "transparent";
         button.style.color = active ? "#ffffff" : "#173c31";
@@ -278,6 +294,12 @@
       cards.forEach((card) => {
         card.hidden = !selected.has(card.dataset.ticketGate);
       });
+      if (terminal) {
+        heading.textContent = "案内 " + cards.filter(card => !card.hidden).length + "件";
+        document.querySelectorAll("[data-area]").forEach(group => {
+          group.hidden = !selected.has(group.dataset.area);
+        });
+      }
     };
 
     controls.style.display = "inline-flex";
@@ -289,7 +311,9 @@
         const value = button.dataset.gate;
         const isOnlySelected = selected.size === 1 && selected.has(value);
 
-        if (selected.size === availableGates.length && availableGates.length > 1) {
+        if (terminal) {
+          selected = new Set(value === "all" ? availableGates : [value]);
+        } else if (selected.size === availableGates.length && availableGates.length > 1) {
           selected = new Set([value]);
         } else if (isOnlySelected) {
           selected = new Set(availableGates);
@@ -301,6 +325,20 @@
       });
     });
 
+    if (terminal) {
+      // A direct link or browser history may point to a filtered-out card.
+      const reveal = hash => {
+        const target = cards.find(card => "#" + card.id === hash);
+        if (!target?.hidden) return;
+        selected = new Set([target.dataset.ticketGate]);
+        sync();
+        target.scrollIntoView();
+      };
+      document.querySelector(".gate-hint").addEventListener("click", event => {
+        reveal(event.target.closest("a")?.hash);
+      });
+      window.addEventListener("hashchange", () => reveal(location.hash));
+    }
     sync();
   };
 
