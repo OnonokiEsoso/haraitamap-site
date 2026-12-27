@@ -441,7 +441,7 @@
                 <span>場所 / LOCATION</span>
                 <p>${escapeHtml(station.location)}</p>
               </div>
-              <dl class="ratings">
+              ${station.ratingPending ? "" : `<dl class="ratings">
                 <div>
                   <dt>きれい度</dt>
                   <dd aria-label="5段階中${station.clean}">${stars(station.clean)}</dd>
@@ -458,7 +458,7 @@
                   <dt>新しさ</dt>
                   <dd>${escapeHtml(station.newness)}</dd>
                 </div>
-              </dl>
+              </dl>`}
             </div>
         `;
 

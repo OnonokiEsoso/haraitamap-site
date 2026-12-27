@@ -599,7 +599,7 @@ window.HARAITA_STATIONS = [
 
     ],
 
-    "location": "構内(コンコース正面) / 代案(駅外)",
+    "location": "改札内・中2階・精算所の横",
 
     "clean": 3,
 
@@ -637,7 +637,7 @@ window.HARAITA_STATIONS = [
 
     ],
 
-    "location": "構内(改札横) / 代案(駅外)",
+    "location": "改札内・1階・改札に向かって右側",
 
     "clean": 3,
 
@@ -675,7 +675,7 @@ window.HARAITA_STATIONS = [
 
     ],
 
-    "location": "構内(改札横) / 代案(駅外・西友)",
+    "location": "改札内・1階・改札手前の階段脇",
 
     "clean": 3,
 
@@ -713,7 +713,7 @@ window.HARAITA_STATIONS = [
 
     ],
 
-    "location": "構内(改札内中央) / 構内(埼京線ホーム) / 構外(西口公衆トイレ) / 代案(駅外・ビーンズ内)",
+    "location": "改札内・2階・埼京線側コンコース",
 
     "clean": 4,
 
@@ -751,7 +751,7 @@ window.HARAITA_STATIONS = [
 
     ],
 
-    "location": "構内(改札横)",
+    "location": "改札内・2階・階段とエレベーター付近",
 
     "clean": 3,
 
@@ -789,7 +789,7 @@ window.HARAITA_STATIONS = [
 
     ],
 
-    "location": "構内(改札横)",
+    "location": "改札内・中2階・ホーム階段の踊り場",
 
     "clean": 3,
 
@@ -827,7 +827,7 @@ window.HARAITA_STATIONS = [
 
     ],
 
-    "location": "構内(改札内中央) / 構内(浮間口) / 構外(赤羽口広場公衆トイレ)",
+    "location": "改札内・2階・エスカレーター付近",
 
     "clean": 4,
 
@@ -865,7 +865,7 @@ window.HARAITA_STATIONS = [
 
     ],
 
-    "location": "構内(改札横)",
+    "location": "改札内・1階・ホーム階段の脇",
 
     "clean": 3,
 
@@ -903,7 +903,7 @@ window.HARAITA_STATIONS = [
 
     ],
 
-    "location": "構内(改札横)",
+    "location": "改札内・1階・ホームへの階段付近",
 
     "clean": 3,
 
@@ -941,7 +941,7 @@ window.HARAITA_STATIONS = [
 
     ],
 
-    "location": "改札内（※詳細位置は要確認）",
+    "location": "改札内・赤羽口・浮間口の両改札",
 
     "clean": 3,
 
@@ -979,7 +979,7 @@ window.HARAITA_STATIONS = [
 
     ],
 
-    "location": "構内(改札内) / 代案(駅外・十条銀座)",
+    "location": "改札内・北改札・1番線側",
 
     "clean": 3,
 
@@ -1017,7 +1017,7 @@ window.HARAITA_STATIONS = [
 
     ],
 
-    "location": "構内(改札内) / 代案(駅外・商店街)",
+    "location": "改札内・1階・改札とホーム階段の間",
 
     "clean": 3,
 
@@ -1207,7 +1207,9 @@ window.HARAITA_STATIONS = [
 
     ],
 
-    "location": "構内(改札横)",
+    "location": "改札外・1階・きっぷうりば脇",
+
+    "ratingPending": true,
 
     "clean": 3,
 
@@ -1283,7 +1285,7 @@ window.HARAITA_STATIONS = [
 
     ],
 
-    "location": "構内(改札横)",
+    "location": "改札内・2階・ホーム階段側",
 
     "clean": 3,
 
@@ -1359,7 +1361,7 @@ window.HARAITA_STATIONS = [
 
     ],
 
-    "location": "構内(改札横) / 代案(駅外公衆トイレ)",
+    "location": "改札内・2階・精算所付近",
 
     "clean": 3,
 
@@ -1397,7 +1399,7 @@ window.HARAITA_STATIONS = [
 
     ],
 
-    "location": "構内(改札横) / 代案(駅外・オーロラモール)",
+    "location": "改札内・2階・ホーム階段と精算所の間",
 
     "clean": 4,
 
@@ -1511,7 +1513,7 @@ window.HARAITA_STATIONS = [
 
     ],
 
-    "location": "構内(改札横) / 代案(駅外公衆トイレ)",
+    "location": "改札内・西口・1階の精算所脇",
 
     "clean": 2,
 
@@ -1549,7 +1551,7 @@ window.HARAITA_STATIONS = [
 
     ],
 
-    "location": "構内(東口改札内) / 構内(西口改札内) / 構外(駅前公衆トイレ)",
+    "location": "改札内・東口・CIAL側 / 改札内・西口・精算所付近 / 改札外・東口・CIAL脇",
 
     "clean": 4,
 
@@ -5767,7 +5769,7 @@ window.HARAITA_STATIONS = [
 
     ],
 
-    "location": "駅舎トイレ（改札内・北千住側の階段を上がった先）",
+    "location": "改札内・北改札・9〜12番線側",
 
     "clean": 3,
 
@@ -5881,7 +5883,7 @@ window.HARAITA_STATIONS = [
 
     ],
 
-    "location": "駅舎トイレ（改札内・改札階・ホーム階段付近）",
+    "location": "改札内・JR3階・北改札と南改札の間",
 
     "clean": 3,
 
@@ -6033,7 +6035,7 @@ window.HARAITA_STATIONS = [
 
     ],
 
-    "location": "駅舎トイレ（改札内・改札階・ホーム階段付近）",
+    "location": "改札内・JRの改札階・常磐線ホーム側",
 
     "clean": 3,
 
@@ -6337,7 +6339,7 @@ window.HARAITA_STATIONS = [
 
     ],
 
-    "location": "駅舎トイレ（改札内・改札階・改札正面側）",
+    "location": "改札内・2階・3・4番線の階段側",
 
     "clean": 4,
 
@@ -6375,7 +6377,7 @@ window.HARAITA_STATIONS = [
 
     ],
 
-    "location": "駅舎トイレ（改札内・改札階・ホーム階段付近）",
+    "location": "改札内・2階・西口側",
 
     "clean": 3,
 
@@ -6413,7 +6415,7 @@ window.HARAITA_STATIONS = [
 
     ],
 
-    "location": "駅舎トイレ（改札内・改札階・ホーム階段付近）",
+    "location": "改札内・3階・1番線の階段脇",
 
     "clean": 3,
 
@@ -6451,7 +6453,7 @@ window.HARAITA_STATIONS = [
 
     ],
 
-    "location": "駅舎トイレ（改札外・駅舎内1F）",
+    "location": "改札外・1階・駅前広場側",
 
     "clean": 2,
 
@@ -6489,7 +6491,7 @@ window.HARAITA_STATIONS = [
 
     ],
 
-    "location": "駅舎トイレ（改札外・駅舎内1F）",
+    "location": "改札外・1番線側・きっぷうりばの脇",
 
     "clean": 2,
 
@@ -6527,7 +6529,7 @@ window.HARAITA_STATIONS = [
 
     ],
 
-    "location": "駅舎トイレ（改札内・改札階・ホーム階段付近）",
+    "location": "改札内・2階・改札の手前",
 
     "clean": 3,
 
@@ -6565,7 +6567,7 @@ window.HARAITA_STATIONS = [
 
     ],
 
-    "location": "駅舎トイレ（改札外・駅舎内1F）",
+    "location": "改札外・西口1階・階段とエレベーター付近",
 
     "clean": 2,
 
@@ -6603,7 +6605,7 @@ window.HARAITA_STATIONS = [
 
     ],
 
-    "location": "駅舎トイレ（改札外・駅舎内1F）",
+    "location": "改札外・東口・西口の1階",
 
     "clean": 2,
 
@@ -6641,7 +6643,7 @@ window.HARAITA_STATIONS = [
 
     ],
 
-    "location": "駅舎トイレ（改札内・改札階・ホーム階段付近）",
+    "location": "改札内・2階・1番線の階段脇",
 
     "clean": 3,
 
@@ -6679,7 +6681,9 @@ window.HARAITA_STATIONS = [
 
     ],
 
-    "location": "駅舎トイレ（改札外・駅舎内1F）",
+    "location": "改札内・2階・精算所の近く",
+
+    "ratingPending": true,
 
     "clean": 2,
 
@@ -6717,7 +6721,7 @@ window.HARAITA_STATIONS = [
 
     ],
 
-    "location": "駅舎トイレ（改札内・改札階・ホーム階段付近）",
+    "location": "改札内・2階・1番線の階段側",
 
     "clean": 3,
 
@@ -6755,7 +6759,9 @@ window.HARAITA_STATIONS = [
 
     ],
 
-    "location": "駅舎トイレ（改札外・駅舎内）",
+    "location": "位置未確認｜臨時駅・開設日に注意",
+
+    "ratingPending": true,
 
     "clean": 2,
 
@@ -6793,7 +6799,7 @@ window.HARAITA_STATIONS = [
 
     ],
 
-    "location": "駅舎トイレ（改札内・在来線コンコース）",
+    "location": "改札内・2階・1・2番線の階段側",
 
     "clean": 3,
 
@@ -6831,7 +6837,7 @@ window.HARAITA_STATIONS = [
 
     ],
 
-    "location": "駅舎トイレ（改札内・改札階・ホーム階段付近）",
+    "location": "改札内・2階・1・2番線の階段側",
 
     "clean": 3,
 
@@ -6869,7 +6875,9 @@ window.HARAITA_STATIONS = [
 
     ],
 
-    "location": "駅舎トイレ（改札外・駅舎内1F）",
+    "location": "改札内・2階・ホーム階段の間",
+
+    "ratingPending": true,
 
     "clean": 2,
 
@@ -6907,7 +6915,7 @@ window.HARAITA_STATIONS = [
 
     ],
 
-    "location": "駅舎トイレ（改札内・改札階・ホーム階段付近）",
+    "location": "改札内・2階・ホーム階段の間",
 
     "clean": 3,
 
@@ -6945,7 +6953,7 @@ window.HARAITA_STATIONS = [
 
     ],
 
-    "location": "駅舎トイレ（改札内・改札階・ホーム階段付近）",
+    "location": "改札内・1階・1番線と2番線の階段の間",
 
     "clean": 3,
 
@@ -6983,7 +6991,7 @@ window.HARAITA_STATIONS = [
 
     ],
 
-    "location": "駅舎トイレ（改札内・改札階・ホーム階段付近）",
+    "location": "改札内・1番線・連絡階段付近",
 
     "clean": 3,
 
@@ -7021,7 +7029,7 @@ window.HARAITA_STATIONS = [
 
     ],
 
-    "location": "駅舎トイレ（改札内・改札階・コンコース中央付近）",
+    "location": "改札内・2階・ホームへの階段の間",
 
     "clean": 4,
 
@@ -7059,7 +7067,9 @@ window.HARAITA_STATIONS = [
 
     ],
 
-    "location": "駅舎トイレ（改札外・駅舎内1F）",
+    "location": "改札内・2階・精算所の奥",
+
+    "ratingPending": true,
 
     "clean": 2,
 
@@ -7097,7 +7107,9 @@ window.HARAITA_STATIONS = [
 
     ],
 
-    "location": "駅舎トイレ（改札外・駅舎内1F）",
+    "location": "改札内・地下1階・ホーム階段付近",
+
+    "ratingPending": true,
 
     "clean": 2,
 
@@ -7135,7 +7147,7 @@ window.HARAITA_STATIONS = [
 
     ],
 
-    "location": "駅舎トイレ（改札内・改札階・ホーム階段付近）",
+    "location": "改札内・改札階・待合室の脇",
 
     "clean": 3,
 
@@ -7173,7 +7185,7 @@ window.HARAITA_STATIONS = [
 
     ],
 
-    "location": "駅舎トイレ（改札外・駅舎内1F）",
+    "location": "改札外・1番線側・駅舎のいわき寄り",
 
     "clean": 2,
 
@@ -7211,7 +7223,7 @@ window.HARAITA_STATIONS = [
 
     ],
 
-    "location": "駅舎トイレ（改札内・改札階・ホーム階段付近）",
+    "location": "改札内・2階・精算所の隣",
 
     "clean": 3,
 
@@ -7249,7 +7261,7 @@ window.HARAITA_STATIONS = [
 
     ],
 
-    "location": "駅舎トイレ（改札外・駅舎内1F）",
+    "location": "改札外・1番線側・駅舎と跨線橋の間",
 
     "clean": 2,
 
@@ -7287,7 +7299,7 @@ window.HARAITA_STATIONS = [
 
     ],
 
-    "location": "駅舎トイレ（改札外・駅舎内1F）",
+    "location": "改札外・1番線側・連絡階段の脇",
 
     "clean": 2,
 
@@ -7325,7 +7337,7 @@ window.HARAITA_STATIONS = [
 
     ],
 
-    "location": "駅舎トイレ（改札内・改札階・ホーム階段付近）",
+    "location": "改札内・1番線・連絡階段の隣",
 
     "clean": 3,
 
@@ -7363,7 +7375,9 @@ window.HARAITA_STATIONS = [
 
     ],
 
-    "location": "駅舎トイレ（改札外・駅舎内1F）",
+    "location": "改札内・2階・1番線側の階段付近",
+
+    "ratingPending": true,
 
     "clean": 2,
 
@@ -7401,7 +7415,7 @@ window.HARAITA_STATIONS = [
 
     ],
 
-    "location": "駅舎トイレ（改札内・改札階・ホーム階段付近）",
+    "location": "改札内・1番線・改札と自由通路の間",
 
     "clean": 3,
 
@@ -7439,7 +7453,7 @@ window.HARAITA_STATIONS = [
 
     ],
 
-    "location": "駅舎トイレ（改札外・駅舎内1F）",
+    "location": "改札外・駅舎と自由通路の間",
 
     "clean": 2,
 
@@ -7477,7 +7491,7 @@ window.HARAITA_STATIONS = [
 
     ],
 
-    "location": "駅舎トイレ（改札内・在来線コンコース）",
+    "location": "改札内・2階・1・2番線の階段付近",
 
     "clean": 3,
 
@@ -7515,7 +7529,9 @@ window.HARAITA_STATIONS = [
 
     ],
 
-    "location": "駅舎トイレ（改札外・駅舎内1F）",
+    "location": "位置未確認｜1番線側の駅舎で要確認",
+
+    "ratingPending": true,
 
     "clean": 2,
 
@@ -7553,7 +7569,7 @@ window.HARAITA_STATIONS = [
 
     ],
 
-    "location": "駅舎トイレ（改札外・駅舎内1F）",
+    "location": "改札外・東口・きっぷうりば横",
 
     "clean": 2,
 
@@ -7591,7 +7607,7 @@ window.HARAITA_STATIONS = [
 
     ],
 
-    "location": "駅舎トイレ（改札外・駅舎内1F）",
+    "location": "改札外・駅舎脇・跨線橋側",
 
     "clean": 2,
 
@@ -7667,7 +7683,9 @@ window.HARAITA_STATIONS = [
 
     ],
 
-    "location": "駅舎トイレ（改札内・改札階・ホーム階段付近）",
+    "location": "改札外・1番線側・駅舎と自由通路の間",
+
+    "ratingPending": true,
 
     "clean": 3,
 
@@ -7705,7 +7723,9 @@ window.HARAITA_STATIONS = [
 
     ],
 
-    "location": "駅舎トイレ（改札内・改札階・改札正面側）",
+    "location": "位置未確認｜3階の改札で要確認",
+
+    "ratingPending": true,
 
     "clean": 4,
 
@@ -7743,7 +7763,7 @@ window.HARAITA_STATIONS = [
 
     ],
 
-    "location": "駅舎トイレ（改札外・駅舎内1F）",
+    "location": "改札外・1番線側・待合室の外",
 
     "clean": 2,
 
@@ -7781,7 +7801,7 @@ window.HARAITA_STATIONS = [
 
     ],
 
-    "location": "駅舎トイレ（改札外・駅舎内1F）",
+    "location": "改札外・東口1階・駅前側",
 
     "clean": 2,
 
@@ -7819,7 +7839,9 @@ window.HARAITA_STATIONS = [
 
     ],
 
-    "location": "駅舎トイレ（改札内・改札階・改札正面側）",
+    "location": "改札外・きっぷうりばの脇",
+
+    "ratingPending": true,
 
     "clean": 3,
 
@@ -7857,7 +7879,7 @@ window.HARAITA_STATIONS = [
 
     ],
 
-    "location": "駅舎トイレ（改札外・駅舎内1F）",
+    "location": "改札外・東口の階段脇",
 
     "clean": 2,
 
@@ -7895,7 +7917,7 @@ window.HARAITA_STATIONS = [
 
     ],
 
-    "location": "駅舎トイレ（改札外・駅舎内1F）",
+    "location": "改札外・2階・待合室の脇",
 
     "clean": 2,
 
@@ -7933,7 +7955,9 @@ window.HARAITA_STATIONS = [
 
     ],
 
-    "location": "駅舎トイレ（改札内・改札階・改札正面側）",
+    "location": "改札外・東口・休憩スペース付近",
+
+    "ratingPending": true,
 
     "clean": 3,
 
@@ -7971,7 +7995,7 @@ window.HARAITA_STATIONS = [
 
     ],
 
-    "location": "駅舎トイレ（改札内・改札階・ホーム階段付近）",
+    "location": "改札内・1番線・改札脇",
 
     "clean": 3,
 
@@ -8047,7 +8071,7 @@ window.HARAITA_STATIONS = [
 
     ],
 
-    "location": "駅舎トイレ（改札外・駅舎内1F）",
+    "location": "改札外・1番線側・駅舎の外",
 
     "clean": 2,
 
@@ -8085,7 +8109,7 @@ window.HARAITA_STATIONS = [
 
     ],
 
-    "location": "駅舎トイレ（改札外・駅舎内1F）",
+    "location": "改札外・1番線側・待合室の先",
 
     "clean": 2,
 
@@ -8123,7 +8147,7 @@ window.HARAITA_STATIONS = [
 
     ],
 
-    "location": "駅舎トイレ（改札内・改札階・ホーム階段付近）",
+    "location": "改札内・西口改札・1番線側",
 
     "clean": 3,
 
@@ -8161,7 +8185,7 @@ window.HARAITA_STATIONS = [
 
     ],
 
-    "location": "駅舎トイレ（改札外・駅舎内1F）",
+    "location": "改札外・1番線側・駅舎のいわき寄り",
 
     "clean": 2,
 
@@ -8199,7 +8223,9 @@ window.HARAITA_STATIONS = [
 
     ],
 
-    "location": "駅舎トイレ（改札外・駅舎内1F）",
+    "location": "位置未確認｜1番線側の待合室で要確認",
+
+    "ratingPending": true,
 
     "clean": 2,
 
@@ -8237,7 +8263,7 @@ window.HARAITA_STATIONS = [
 
     ],
 
-    "location": "駅舎トイレ（改札内・改札階・ホーム階段付近）",
+    "location": "改札内・1番線・駅舎の仙台寄り",
 
     "clean": 3,
 
@@ -8313,7 +8339,9 @@ window.HARAITA_STATIONS = [
 
     ],
 
-    "location": "駅舎トイレ（改札外・駅舎内1F）",
+    "location": "改札内・1階・きっぷうりばの裏",
+
+    "ratingPending": true,
 
     "clean": 2,
 
@@ -8351,7 +8379,9 @@ window.HARAITA_STATIONS = [
 
     ],
 
-    "location": "駅舎トイレ（改札外・駅舎内1F）",
+    "location": "改札内・1階・待合室の奥",
+
+    "ratingPending": true,
 
     "clean": 2,
 
@@ -8389,7 +8419,9 @@ window.HARAITA_STATIONS = [
 
     ],
 
-    "location": "駅舎トイレ（改札外・駅舎内1F）",
+    "location": "改札内・1階・待合室の向かい",
+
+    "ratingPending": true,
 
     "clean": 2,
 
@@ -8427,7 +8459,7 @@ window.HARAITA_STATIONS = [
 
     ],
 
-    "location": "駅舎トイレ（改札外・駅舎内1F）",
+    "location": "改札外・1番線側の駅舎脇",
 
     "clean": 2,
 
@@ -8465,7 +8497,9 @@ window.HARAITA_STATIONS = [
 
     ],
 
-    "location": "駅舎トイレ（改札内・改札階・ホーム階段付近）",
+    "location": "改札外・西口・1番線側",
+
+    "ratingPending": true,
 
     "clean": 3,
 
@@ -8503,7 +8537,7 @@ window.HARAITA_STATIONS = [
 
     ],
 
-    "location": "駅舎トイレ（改札外・駅舎内1F）",
+    "location": "改札外・1階・きっぷうりば付近",
 
     "clean": 2,
 
@@ -8541,7 +8575,7 @@ window.HARAITA_STATIONS = [
 
     ],
 
-    "location": "駅舎トイレ（改札内・改札階・ホーム階段付近）",
+    "location": "改札内・1番線・東口改札付近",
 
     "clean": 3,
 
@@ -8579,7 +8613,7 @@ window.HARAITA_STATIONS = [
 
     ],
 
-    "location": "駅舎トイレ（改札外・駅舎内1F）",
+    "location": "改札外・東西の出入口付近",
 
     "clean": 2,
 
@@ -8617,7 +8651,7 @@ window.HARAITA_STATIONS = [
 
     ],
 
-    "location": "駅舎トイレ（改札内・改札階・ホーム階段付近）",
+    "location": "改札内・2階・ホーム階段の間",
 
     "clean": 3,
 
@@ -8655,7 +8689,7 @@ window.HARAITA_STATIONS = [
 
     ],
 
-    "location": "駅舎トイレ（改札内・改札階・ホーム階段付近）",
+    "location": "改札内・1階・1番線の精算所横",
 
     "clean": 3,
 
@@ -8693,7 +8727,9 @@ window.HARAITA_STATIONS = [
 
     ],
 
-    "location": "駅舎トイレ（改札外・駅舎内1F）",
+    "location": "改札内・1階・エレベーター横",
+
+    "ratingPending": true,
 
     "clean": 3,
 
@@ -8731,7 +8767,7 @@ window.HARAITA_STATIONS = [
 
     ],
 
-    "location": "駅舎トイレ（改札内・改札階・ホーム階段付近）",
+    "location": "改札内・JR1階・階段と精算所の間",
 
     "clean": 3,
 
@@ -8769,7 +8805,7 @@ window.HARAITA_STATIONS = [
 
     ],
 
-    "location": "駅舎トイレ（改札内・在来線コンコース）",
+    "location": "改札内・在来線2階・東改札の近く",
 
     "clean": 4,
 

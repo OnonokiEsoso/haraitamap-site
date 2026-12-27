@@ -1,0 +1,84 @@
+.spot, .spot-links, .outside-note, #toilet-list {
+  scroll-margin-top: 120px;
+}
+.spot, .outside-note {
+  background: var(--white);
+  border: 1px solid var(--line);
+  padding: clamp(16px, 3vw, 32px);
+  margin-bottom: 16px;
+  line-height: 1.8;
+}
+.spot { border-top: 4px solid var(--forest); }
+.spot-head, #research-details, .spot-links {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.spot-head span {
+  padding: 5px 10px;
+  font-size: .9rem;
+  font-weight: bold;
+  color: white;
+  background: var(--forest);
+  flex: none;
+}
+.spot-head .out { background: var(--seal); }
+.spot-head h2 {
+  margin: 0;
+  color: var(--forest);
+  font-size: clamp(1.15rem, 3vw, 1.5rem);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+.spot > p { font-size: 1.06rem; margin: 14px 0; }
+.spot-links, #research-details { flex-wrap: wrap; gap: 6px 14px; }
+.spot-links { margin-bottom: 16px; }
+.spot a, .spot-links a {
+  display: inline-block;
+  padding: 9px 12px;
+  background: var(--forest);
+  color: white;
+  font-weight: bold;
+  font-size: .94rem;
+}
+.spot a:hover, .spot-links a:hover { background: var(--forest-dark); }
+.spot small, .spot .equipment, .spot details p {
+  font-size: .88rem;
+  color: #47574c;
+}
+.spot details {
+  margin-top: 14px;
+  border-top: 1px solid var(--sand);
+}
+.spot summary {
+  padding-top: 12px;
+  min-height: 46px;
+  cursor: pointer;
+  font-weight: bold;
+  color: var(--forest);
+}
+.spot dl > div { display: flex; justify-content: space-between; }
+.spot dd { margin: 0; color: var(--forest); }
+@media (max-width: 800px) {
+  .station-page-tokyo .breadcrumb,
+  .station-page-tokyo .station-plaque,
+  .station-page-tokyo .station-title-copy > p,
+  .station-page-tokyo .back-to-search { display: none; }
+  .station-page-tokyo .section-head.station-title {
+    display: block;
+    min-height: 0;
+    margin: 12px 0;
+  }
+  .station-page-tokyo .station-title-copy { padding: 12px 16px; }
+  .station-page-tokyo .station-title-copy h1 { font-size: 1.35rem; }
+  .station-page-tokyo .station-lines { margin-top: 6px; }
+  .station-page-tokyo .nav a { font-size: .84rem; min-height: 44px; }
+  .spot-links { display: grid; }
+  #research-details a { width: 100%; text-align: center; }
+}
+
+@media (max-width: 800px) {
+  .spot, #toilet-list, .station-page-tokyo .station-report { scroll-margin-top: 168px; }
+  .station-page-tokyo .station-report h2 { font-size: 1.12rem; }
+  .station-page-tokyo .station-report { margin-top: 24px; }
+}
