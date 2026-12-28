@@ -83,3 +83,7 @@
   .station-page-tokyo .card .kv dt { font-size: 14px; }
 }
 .station-page-tokyo .card .card-body h3 { text-wrap: balance; }
+
+.tokyo-exits > div:not([hidden]) { display:flex; align-items:center; flex-wrap:wrap; gap:0 14px; border-bottom:1px solid var(--sand); margin-bottom:6px; }
+.tokyo-exits > div a { display:inline-flex; align-items:center; min-height:44px; }
+@media(max-width:520px){ .tokyo-exits b { flex-basis:100%; } }

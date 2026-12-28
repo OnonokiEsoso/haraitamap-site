@@ -8,71 +8,10 @@
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
   <link rel="icon" type="image/png" sizes="512x512" href="favicon-512x512.png" />
   <link rel="stylesheet" href="style.css" />
-  <link rel="stylesheet" href="about.css" />
-  <title>路線別の掲載駅一覧 | 腹痛持ちのための駅トイレマップ</title>
-  <meta name="description" content="埼京線、湘南新宿ライン、JR中央線、JR常磐線、東武アーバンパークラインなどの掲載駅を路線別にまとめています。各駅のトイレ情報ページへ移動できます。" />
-  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-  <style>
-    .line-index-main {
-      width: min(1120px, calc(100% - 32px));
-      margin: 0 auto;
-      padding: 34px 0 64px;
-    }
-    .line-index-hero {
-      margin-bottom: 24px;
-      border: 1px solid rgba(97, 123, 94, 0.26);
-      background: rgba(255, 253, 247, 0.82);
-      padding: 24px;
-    }
-    .line-index-hero p { margin: 8px 0 0; line-height: 1.8; }
-    .line-grid {
-      display: grid;
-      gap: 18px;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-    .line-card {
-      border: 1px solid rgba(97, 123, 94, 0.26);
-      background: rgba(255, 253, 247, 0.76);
-      padding: 20px;
-    }
-    .line-card h2 { margin: 0 0 8px; color: var(--forest, #173c31); }
-    .line-card > p { margin: 0 0 14px; color: #5d665f; line-height: 1.7; }
-    .line-stations {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .line-stations a {
-      display: inline-flex;
-      align-items: center;
-      min-height: 40px;
-      border: 1px solid rgba(23, 60, 49, 0.2);
-      background: #fff;
-      color: #173c31;
-      padding: 8px 11px;
-      text-decoration: none;
-      font-weight: 700;
-    }
-    .line-stations a:hover,
-    .line-stations a:focus-visible {
-      border-color: #173c31;
-      text-decoration: underline;
-    }
-    .line-count { font-size: .82rem; font-weight: 700; color: #617b5e; }
-    .line-note {
-      margin-top: 22px;
-      padding: 16px 18px;
-      border-left: 4px solid #617b5e;
-      background: rgba(97, 123, 94, 0.08);
-      line-height: 1.8;
-    }
-    @media (max-width: 760px) {
-      .line-index-main { width: min(100% - 20px, 1120px); padding-top: 20px; }
-      .line-grid { grid-template-columns: 1fr; }
-      .line-index-hero, .line-card { padding: 16px; }
-      .line-stations a { min-height: 42px; }
-    }
-  </style>
+  <link rel="stylesheet" href="lines.css" />
+  <title>路線別の駅トイレ一覧｜改札内・改札外から探す｜腹痛マップ</title>
+  <meta name="description" content="JR常磐線・埼京線・湘南新宿ラインなどの駅トイレを路線順に掲載。駅名や読み仮名、改札内・改札外で絞り込んで場所と行き方を確認できます。" />
+  <link rel="canonical" href="https://haraitamap.com/lines" />
 </head>
 <body>
   <div class="site-shell">
@@ -97,214 +36,286 @@
 
     <main class="line-index-main" id="line-list">
       <section class="line-index-hero">
-        <p class="eyebrow">STATIONS BY LINE</p>
-        <h1>路線別の掲載駅一覧</h1>
-        <p>路線ごとに、現在このサイトで掲載している駅をまとめています。駅名を押すと、その駅のトイレ情報ページへ移動します。</p>
+        <h1>路線からトイレを探す</h1>
+        <form hidden id="filters" role="search" aria-label="掲載駅の絞り込み">
+          <select id="route" aria-label="路線">
+            <option value="">すべての路線</option>
+            <!-- routes -->
+          <option value="saikyo">埼京線（19駅）</option>
+          <option value="shonan-shinjuku">湘南新宿ライン（18駅）</option>
+          <option value="jr-chuo">JR中央線（5駅）</option>
+          <option value="joban">JR常磐線（84駅）</option>
+          <option value="tobu-urbanpark">東武アーバンパークライン（8駅）</option>
+          <option value="seibu-shinjuku">西武新宿線（1駅）</option>
+          <option value="jr-yokohama">JR横浜線（1駅）</option>
+          <option value="odakyu-odawara">小田急小田原線（2駅）</option>
+          <option value="tokyu-meguro">東急目黒線（2駅）</option>
+          <option value="jr-musashino">JR武蔵野線（2駅）</option>
+          <option value="hokuso">北総線（成田スカイアクセス線）（1駅）</option>
+      <!-- /routes -->
+          </select>
+          <input type="search" id="query" aria-label="駅名・よみがな" placeholder="駅名・よみがなで検索" autocomplete="off">
+          <fieldset>
+            <legend>改札の内外</legend>
+            <label><input type="radio" name="gate" value="all" checked>すべて</label>
+            <label><input type="radio" name="gate" value="in">改札内</label>
+            <label><input type="radio" name="gate" value="out">改札外</label>
+          </fieldset>
+          <div class="matches"><strong role="status" id="matches"></strong><button type="reset">条件をクリア</button></div>
+        </form>
+        <p>トイレを掲載している駅のみ表示しています。改札内・外は駅全体の掲載情報です。乗り換え時は利用する路線の改札もご確認ください。</p>
       </section>
-
-      <div class="line-grid">
-        <section class="line-card" data-line-id="saikyo">
-          <h2>埼京線</h2>
-          <p>トイレ案内のある駅<span class="line-count">（15駅）</span></p>
-          <div class="line-stations" aria-label="埼京線の掲載駅">
-            <a href="stations/akabane.html">赤羽駅</a>
-            <a href="stations/omiya.html">大宮駅</a>
-            <a href="stations/ikebukuro.html">池袋駅</a>
-            <a href="stations/kitayono.html">北与野駅</a>
-            <a href="stations/yonohonmachi.html">与野本町駅</a>
-            <a href="stations/minamiyono.html">南与野駅</a>
-            <a href="stations/musashiurawa.html">武蔵浦和駅</a>
-            <a href="stations/nakaurawa.html">中浦和駅</a>
-            <a href="stations/toda.html">戸田駅</a>
-            <a href="stations/todakoen.html">戸田公園駅</a>
-            <a href="stations/kitatoda.html">北戸田駅</a>
-            <a href="stations/ukimafunado.html">浮間舟渡駅</a>
-            <a href="stations/kitaakabane.html">北赤羽駅</a>
-            <a href="stations/jujo.html">十条駅</a>
-            <a href="stations/itabashi.html">板橋駅</a>
+      <p id="empty" hidden>条件に合う駅が見つかりません。駅名の一部で検索するか、路線や改札の条件を変えてみてください。</p>
+      <!-- directory -->
+      <section class="line-card" data-line-id="saikyo" id="saikyo">
+        <h2>埼京線<small>19駅</small></h2>
+        <div class="line-part" id="saikyo-0">
+          <div class="line-stations">
+          <a href="stations/omiya.html" data-reading="おおみや" data-gates="inout"><strong>大宮駅</strong><span><small>改札内</small><small class="outside">改札外</small></span></a>
+          <a href="stations/kitayono.html" data-reading="きたよの" data-gates="in"><strong>北与野駅</strong><span><small>改札内</small></span></a>
+          <a href="stations/yonohonmachi.html" data-reading="よのほんまち" data-gates="in"><strong>与野本町駅</strong><span><small>改札内</small></span></a>
+          <a href="stations/minamiyono.html" data-reading="みなみよの" data-gates="in"><strong>南与野駅</strong><span><small>改札内</small></span></a>
+          <a href="stations/nakaurawa.html" data-reading="なかうらわ" data-gates="in"><strong>中浦和駅</strong><span><small>改札内</small></span></a>
+          <a href="stations/musashiurawa.html" data-reading="むさしうらわ" data-gates="in"><strong>武蔵浦和駅</strong><span><small>改札内</small></span></a>
+          <a href="stations/kitatoda.html" data-reading="きたとだ" data-gates="in"><strong>北戸田駅</strong><span><small>改札内</small></span></a>
+          <a href="stations/toda.html" data-reading="とだ" data-gates="in"><strong>戸田駅</strong><span><small>改札内</small></span></a>
+          <a href="stations/todakoen.html" data-reading="とだこうえん" data-gates="in"><strong>戸田公園駅</strong><span><small>改札内</small></span></a>
+          <a href="stations/ukimafunado.html" data-reading="うきまふなど" data-gates="in"><strong>浮間舟渡駅</strong><span><small>改札内</small></span></a>
+          <a href="stations/kitaakabane.html" data-reading="きたあかばね" data-gates="in"><strong>北赤羽駅</strong><span><small>改札内</small></span></a>
+          <a href="stations/akabane.html" data-reading="あかばね" data-gates="in"><strong>赤羽駅</strong><span><small>改札内</small></span></a>
+          <a href="stations/jujo.html" data-reading="じゅうじょう" data-gates="in"><strong>十条駅</strong><span><small>改札内</small></span></a>
+          <a href="stations/itabashi.html" data-reading="いたばし" data-gates="in"><strong>板橋駅</strong><span><small>改札内</small></span></a>
+          <a href="stations/ikebukuro.html" data-reading="いけぶくろ" data-gates="inout"><strong>池袋駅</strong><span><small>改札内</small><small class="outside">改札外</small></span></a>
+          <a href="stations/shinjuku.html" data-reading="しんじゅく" data-gates="inout"><strong>新宿駅</strong><span><small>改札内</small><small class="outside">改札外</small></span></a>
+          <a href="stations/shibuya.html" data-reading="しぶや" data-gates="in"><strong>渋谷駅</strong><span><small>改札内</small></span></a>
+          <a href="stations/ebisu.html" data-reading="えびす" data-gates="inout"><strong>恵比寿駅</strong><span><small>改札内</small><small class="outside">改札外</small></span></a>
+          <a href="stations/osaki.html" data-reading="おおさき" data-gates="inout"><strong>大崎駅</strong><span><small>改札内</small><small class="outside">改札外</small></span></a>
           </div>
-        </section>
-
-        <section class="line-card" data-line-id="shonan-shinjuku">
-          <h2>湘南新宿ライン</h2>
-          <p>トイレ案内のある駅<span class="line-count">（18駅）</span></p>
-          <div class="line-stations" aria-label="湘南新宿ラインの掲載駅">
-            <a href="stations/akabane.html">赤羽駅</a>
-            <a href="stations/omiya.html">大宮駅</a>
-            <a href="stations/ikebukuro.html">池袋駅</a>
-            <a href="stations/shinjuku.html">新宿駅</a>
-            <a href="stations/urawa.html">浦和駅</a>
-            <a href="stations/shibuya.html">渋谷駅</a>
-            <a href="stations/ebisu.html">恵比寿駅</a>
-            <a href="stations/osaki.html">大崎駅</a>
-            <a href="stations/nishioi.html">西大井駅</a>
-            <a href="stations/musashikosugi.html">武蔵小杉駅</a>
-            <a href="stations/shinkawasaki.html">新川崎駅</a>
-            <a href="stations/yokohama.html">横浜駅</a>
-            <a href="stations/hodogaya.html">保土ケ谷駅</a>
-            <a href="stations/higashitotsuka.html">東戸塚駅</a>
-            <a href="stations/totsuka.html">戸塚駅</a>
-            <a href="stations/ofuna.html">大船駅</a>
-            <a href="stations/kitakamakura.html">北鎌倉駅</a>
-            <a href="stations/kamakura.html">鎌倉駅</a>
+        </div>
+        <a class="back" href="#line-list">絞り込みに戻る ↑</a>
+      </section>
+      <section class="line-card" data-line-id="shonan-shinjuku" id="shonan-shinjuku">
+        <h2>湘南新宿ライン<small>18駅</small></h2>
+        <div class="line-part" id="shonan-shinjuku-0">
+          <div class="line-stations">
+          <a href="stations/omiya.html" data-reading="おおみや" data-gates="inout"><strong>大宮駅</strong><span><small>改札内</small><small class="outside">改札外</small></span></a>
+          <a href="stations/urawa.html" data-reading="うらわ" data-gates="in"><strong>浦和駅</strong><span><small>改札内</small></span></a>
+          <a href="stations/akabane.html" data-reading="あかばね" data-gates="in"><strong>赤羽駅</strong><span><small>改札内</small></span></a>
+          <a href="stations/ikebukuro.html" data-reading="いけぶくろ" data-gates="inout"><strong>池袋駅</strong><span><small>改札内</small><small class="outside">改札外</small></span></a>
+          <a href="stations/shinjuku.html" data-reading="しんじゅく" data-gates="inout"><strong>新宿駅</strong><span><small>改札内</small><small class="outside">改札外</small></span></a>
+          <a href="stations/shibuya.html" data-reading="しぶや" data-gates="in"><strong>渋谷駅</strong><span><small>改札内</small></span></a>
+          <a href="stations/ebisu.html" data-reading="えびす" data-gates="inout"><strong>恵比寿駅</strong><span><small>改札内</small><small class="outside">改札外</small></span></a>
+          <a href="stations/osaki.html" data-reading="おおさき" data-gates="inout"><strong>大崎駅</strong><span><small>改札内</small><small class="outside">改札外</small></span></a>
+          <a href="stations/nishioi.html" data-reading="にしおおい" data-gates="out"><strong>西大井駅</strong><span><small class="outside">改札外</small></span></a>
+          <a href="stations/musashikosugi.html" data-reading="むさしこすぎ" data-gates="inout"><strong>武蔵小杉駅</strong><span><small>改札内</small><small class="outside">改札外</small></span></a>
+          <a href="stations/shinkawasaki.html" data-reading="しんかわさき" data-gates="in"><strong>新川崎駅</strong><span><small>改札内</small></span></a>
+          <a href="stations/yokohama.html" data-reading="よこはま" data-gates="inout"><strong>横浜駅</strong><span><small>改札内</small><small class="outside">改札外</small></span></a>
+          <a href="stations/hodogaya.html" data-reading="ほどがや" data-gates="in"><strong>保土ケ谷駅</strong><span><small>改札内</small></span></a>
+          <a href="stations/higashitotsuka.html" data-reading="ひがしとつか" data-gates="in"><strong>東戸塚駅</strong><span><small>改札内</small></span></a>
+          <a href="stations/totsuka.html" data-reading="とつか" data-gates="inout"><strong>戸塚駅</strong><span><small>改札内</small><small class="outside">改札外</small></span></a>
+          <a href="stations/ofuna.html" data-reading="おおふな" data-gates="inout"><strong>大船駅</strong><span><small>改札内</small><small class="outside">改札外</small></span></a>
+          <a href="stations/kitakamakura.html" data-reading="きたかまくら" data-gates="in"><strong>北鎌倉駅</strong><span><small>改札内</small></span></a>
+          <a href="stations/kamakura.html" data-reading="かまくら" data-gates="inout"><strong>鎌倉駅</strong><span><small>改札内</small><small class="outside">改札外</small></span></a>
           </div>
-        </section>
-
-        <section class="line-card" data-line-id="jr-chuo">
-          <h2>JR中央線</h2>
-          <p>トイレ案内のある駅<span class="line-count">（5駅）</span></p>
-          <div class="line-stations" aria-label="JR中央線の掲載駅">
-            <a href="stations/tokyo.html">東京駅</a>
-            <a href="stations/shinjuku.html">新宿駅</a>
-            <a href="stations/nagoya.html">名古屋駅</a>
-            <a href="stations/kanda.html">神田駅</a>
-            <a href="stations/torisawa.html">鳥沢駅</a>
+        </div>
+        <a class="back" href="#line-list">絞り込みに戻る ↑</a>
+      </section>
+      <section class="line-card" data-line-id="jr-chuo" id="jr-chuo">
+        <h2>JR中央線<small>5駅</small></h2>
+        <div class="line-part" id="jr-chuo-0">
+          <div class="line-stations">
+          <a href="stations/tokyo.html" data-reading="とうきょう" data-gates="inout"><strong>東京駅</strong><span><small>改札内</small><small class="outside">改札外</small></span></a>
+          <a href="stations/kanda.html" data-reading="かんだ" data-gates="inout"><strong>神田駅</strong><span><small>改札内</small><small class="outside">改札外</small></span></a>
+          <a href="stations/shinjuku.html" data-reading="しんじゅく" data-gates="inout"><strong>新宿駅</strong><span><small>改札内</small><small class="outside">改札外</small></span></a>
+          <a href="stations/torisawa.html" data-reading="とりさわ" data-gates="inout"><strong>鳥沢駅</strong><span><small>改札内</small><small class="outside">改札外</small></span></a>
+          <a href="stations/nagoya.html" data-reading="なごや" data-gates="inout"><strong>名古屋駅</strong><span><small>改札内</small><small class="outside">改札外</small></span></a>
           </div>
-        </section>
-
-        <section class="line-card" data-line-id="joban">
-          <h2>JR常磐線</h2>
-          <p>トイレ案内のある駅<span class="line-count">（84駅）</span></p>
-          <div class="line-stations" aria-label="JR常磐線の掲載駅">
-            <a href="stations/tokyo.html">東京駅</a>
-            <a href="stations/shinagawa.html">品川駅</a>
-            <a href="stations/shimbashi.html">新橋駅</a>
-            <a href="stations/ueno.html">上野駅</a>
-            <a href="stations/nippori.html">日暮里駅</a>
-            <a href="stations/mikawashima.html">三河島駅</a>
-            <a href="stations/minamisenju.html">南千住駅</a>
-            <a href="stations/kitasenju.html">北千住駅</a>
-            <a href="stations/ayase.html">綾瀬駅</a>
-            <a href="stations/kameari.html">亀有駅</a>
-            <a href="stations/kanamachi.html">金町駅</a>
-            <a href="stations/matsudo.html">松戸駅</a>
-            <a href="stations/kashiwa.html">柏駅</a>
-            <a href="stations/abiko.html">我孫子駅</a>
-            <a href="stations/tennodai.html">天王台駅</a>
-            <a href="stations/toride.html">取手駅</a>
-            <a href="stations/fujishiro.html">藤代駅</a>
-            <a href="stations/ryugasakishi.html">龍ケ崎市駅</a>
-            <a href="stations/ushiku.html">牛久駅</a>
-            <a href="stations/hitachinoushiku.html">ひたち野うしく駅</a>
-            <a href="stations/arakawaoki.html">荒川沖駅</a>
-            <a href="stations/tsuchiura.html">土浦駅</a>
-            <a href="stations/kandatsu.html">神立駅</a>
-            <a href="stations/takahama.html">高浜駅</a>
-            <a href="stations/ishioka.html">石岡駅</a>
-            <a href="stations/hatori.html">羽鳥駅</a>
-            <a href="stations/iwama.html">岩間駅</a>
-            <a href="stations/tomobe.html">友部駅</a>
-            <a href="stations/uchihara.html">内原駅</a>
-            <a href="stations/akatsuka.html">赤塚駅</a>
-            <a href="stations/kairakuen.html">偕楽園駅</a>
-            <a href="stations/mito.html">水戸駅</a>
-            <a href="stations/katsuta.html">勝田駅</a>
-            <a href="stations/sawa.html">佐和駅</a>
-            <a href="stations/tokai.html">東海駅</a>
-            <a href="stations/omika.html">大甕駅</a>
-            <a href="stations/hitachitaga.html">常陸多賀駅</a>
-            <a href="stations/hitachi.html">日立駅</a>
-            <a href="stations/ogitsu.html">小木津駅</a>
-            <a href="stations/juo.html">十王駅</a>
-            <a href="stations/takahagi.html">高萩駅</a>
-            <a href="stations/minaminakago.html">南中郷駅</a>
-            <a href="stations/isohara.html">磯原駅</a>
-            <a href="stations/otsuko.html">大津港駅</a>
-            <a href="stations/nakoso.html">勿来駅</a>
-            <a href="stations/ueda.html">植田駅</a>
-            <a href="stations/izumi.html">泉駅</a>
-            <a href="stations/yumoto.html">湯本駅</a>
-            <a href="stations/uchigo.html">内郷駅</a>
-            <a href="stations/iwaki.html">いわき駅</a>
-            <a href="stations/kusano.html">草野駅</a>
-            <a href="stations/yotsukura.html">四ツ倉駅</a>
-            <a href="stations/hisanohama.html">久ノ浜駅</a>
-            <a href="stations/suetsugi.html">末続駅</a>
-            <a href="stations/hirono.html">広野駅</a>
-            <a href="stations/j-village.html">Jヴィレッジ駅</a>
-            <a href="stations/kido.html">木戸駅</a>
-            <a href="stations/tatsuta.html">竜田駅</a>
-            <a href="stations/tomioka.html">富岡駅</a>
-            <a href="stations/yonomori.html">夜ノ森駅</a>
-            <a href="stations/ono.html">大野駅</a>
-            <a href="stations/futaba.html">双葉駅</a>
-            <a href="stations/namie.html">浪江駅</a>
-            <a href="stations/momouchi.html">桃内駅</a>
-            <a href="stations/odaka.html">小高駅</a>
-            <a href="stations/iwakiota.html">磐城太田駅</a>
-            <a href="stations/haranomachi.html">原ノ町駅</a>
-            <a href="stations/kashima.html">鹿島駅</a>
-            <a href="stations/nittaki.html">日立木駅</a>
-            <a href="stations/soma.html">相馬駅</a>
-            <a href="stations/komagamine.html">駒ケ嶺駅</a>
-            <a href="stations/shinchi.html">新地駅</a>
-            <a href="stations/sakamoto.html">坂元駅</a>
-            <a href="stations/yamashita.html">山下駅</a>
-            <a href="stations/hamayoshida.html">浜吉田駅</a>
-            <a href="stations/watari.html">亘理駅</a>
-            <a href="stations/okuma.html">逢隈駅</a>
-            <a href="stations/iwanuma.html">岩沼駅</a>
-            <a href="stations/tatekoshi.html">館腰駅</a>
-            <a href="stations/natori.html">名取駅</a>
-            <a href="stations/minamisendai.html">南仙台駅</a>
-            <a href="stations/taishido.html">太子堂駅</a>
-            <a href="stations/nagamachi.html">長町駅</a>
-            <a href="stations/sendai.html">仙台駅</a>
+        </div>
+        <a class="back" href="#line-list">絞り込みに戻る ↑</a>
+      </section>
+      <section class="line-card" data-line-id="joban" id="joban">
+        <h2>JR常磐線<small>84駅</small></h2>
+        <nav aria-label="常磐線の区間" class="jump"><a href="#joban-0">品川〜天王台</a><a href="#joban-1">取手〜偕楽園</a><a href="#joban-2">水戸〜内郷</a><a href="#joban-3">いわき〜磐城太田</a><a href="#joban-4">原ノ町〜仙台</a></nav>
+        <div class="line-part" id="joban-0"><h3>品川駅 〜 天王台駅</h3>
+          <div class="line-stations">
+          <a href="stations/shinagawa.html" data-reading="しながわ" data-gates="inout"><strong>品川駅</strong><span><small>改札内</small><small class="outside">改札外</small></span></a>
+          <a href="stations/shimbashi.html" data-reading="しんばし" data-gates="inout"><strong>新橋駅</strong><span><small>改札内</small><small class="outside">改札外</small></span></a>
+          <a href="stations/tokyo.html" data-reading="とうきょう" data-gates="inout"><strong>東京駅</strong><span><small>改札内</small><small class="outside">改札外</small></span></a>
+          <a href="stations/ueno.html" data-reading="うえの" data-gates="inout"><strong>上野駅</strong><span><small>改札内</small><small class="outside">改札外</small></span></a>
+          <a href="stations/nippori.html" data-reading="にっぽり" data-gates="in"><strong>日暮里駅</strong><span><small>改札内</small></span></a>
+          <a href="stations/mikawashima.html" data-reading="みかわしま" data-gates="out"><strong>三河島駅</strong><span><small class="outside">改札外</small></span></a>
+          <a href="stations/minamisenju.html" data-reading="みなみせんじゅ" data-gates="in"><strong>南千住駅</strong><span><small>改札内</small></span></a>
+          <a href="stations/kitasenju.html" data-reading="きたせんじゅ" data-gates="in"><strong>北千住駅</strong><span><small>改札内</small></span></a>
+          <a href="stations/ayase.html" data-reading="あやせ" data-gates="in"><strong>綾瀬駅</strong><span><small>改札内</small></span></a>
+          <a href="stations/kameari.html" data-reading="かめあり" data-gates="in"><strong>亀有駅</strong><span><small>改札内</small></span></a>
+          <a href="stations/kanamachi.html" data-reading="かなまち" data-gates="in"><strong>金町駅</strong><span><small>改札内</small></span></a>
+          <a href="stations/matsudo.html" data-reading="まつど" data-gates="in"><strong>松戸駅</strong><span><small>改札内</small></span></a>
+          <a href="stations/kashiwa.html" data-reading="かしわ" data-gates="in"><strong>柏駅</strong><span><small>改札内</small></span></a>
+          <a href="stations/abiko.html" data-reading="あびこ" data-gates="in"><strong>我孫子駅</strong><span><small>改札内</small></span></a>
+          <a href="stations/tennodai.html" data-reading="てんのうだい" data-gates="in"><strong>天王台駅</strong><span><small>改札内</small></span></a>
           </div>
-        </section>
-
-        <section class="line-card" data-line-id="tobu-urbanpark">
-          <h2>東武アーバンパークライン</h2>
-          <p>トイレ案内のある駅<span class="line-count">（7駅）</span></p>
-          <div class="line-stations" aria-label="東武アーバンパークラインの掲載駅">
-            <a href="stations/omiya.html">大宮駅</a>
-            <a href="stations/iwatsuki.html">岩槻駅</a>
-            <a href="stations/kasukabe.html">春日部駅</a>
-            <a href="stations/nanasato.html">七里駅</a>
-            <a href="stations/owada.html">大和田駅</a>
-            <a href="stations/omiyakoen.html">大宮公園駅</a>
-            <a href="stations/kitamiya.html">北大宮駅</a>
+        </div>
+        <div class="line-part" id="joban-1"><h3>取手駅 〜 偕楽園駅</h3>
+          <div class="line-stations">
+          <a href="stations/toride.html" data-reading="とりで" data-gates="in"><strong>取手駅</strong><span><small>改札内</small></span></a>
+          <a href="stations/fujishiro.html" data-reading="ふじしろ" data-gates="inout"><strong>藤代駅</strong><span><small>改札内</small><small class="outside">改札外</small></span></a>
+          <a href="stations/ryugasakishi.html" data-reading="りゅうがさきし" data-gates="inout"><strong>龍ケ崎市駅</strong><span><small>改札内</small><small class="outside">改札外</small></span></a>
+          <a href="stations/ushiku.html" data-reading="うしく" data-gates="inout"><strong>牛久駅</strong><span><small>改札内</small><small class="outside">改札外</small></span></a>
+          <a href="stations/hitachinoushiku.html" data-reading="ひたちのうしく" data-gates="in"><strong>ひたち野うしく駅</strong><span><small>改札内</small></span></a>
+          <a href="stations/arakawaoki.html" data-reading="あらかわおき" data-gates="in"><strong>荒川沖駅</strong><span><small>改札内</small></span></a>
+          <a href="stations/tsuchiura.html" data-reading="つちうら" data-gates="in"><strong>土浦駅</strong><span><small>改札内</small></span></a>
+          <a href="stations/kandatsu.html" data-reading="かんだつ" data-gates="out"><strong>神立駅</strong><span><small class="outside">改札外</small></span></a>
+          <a href="stations/takahama.html" data-reading="たかはま" data-gates="out"><strong>高浜駅</strong><span><small class="outside">改札外</small></span></a>
+          <a href="stations/ishioka.html" data-reading="いしおか" data-gates="in"><strong>石岡駅</strong><span><small>改札内</small></span></a>
+          <a href="stations/hatori.html" data-reading="はとり" data-gates="out"><strong>羽鳥駅</strong><span><small class="outside">改札外</small></span></a>
+          <a href="stations/iwama.html" data-reading="いわま" data-gates="out"><strong>岩間駅</strong><span><small class="outside">改札外</small></span></a>
+          <a href="stations/tomobe.html" data-reading="ともべ" data-gates="in"><strong>友部駅</strong><span><small>改札内</small></span></a>
+          <a href="stations/uchihara.html" data-reading="うちはら" data-gates="in"><strong>内原駅</strong><span><small>改札内</small></span></a>
+          <a href="stations/akatsuka.html" data-reading="あかつか" data-gates="in"><strong>赤塚駅</strong><span><small>改札内</small></span></a>
+          <a href="stations/kairakuen.html" data-reading="かいらくえん" data-gates="out"><strong>偕楽園駅<em>臨時駅</em></strong><span><small class="outside">改札外</small></span></a>
           </div>
-        </section>
-
-        <section class="line-card" data-line-id="seibu-shinjuku">
-          <h2>西武新宿線</h2>
-          <div class="line-stations" aria-label="西武新宿線の掲載駅">
-            <a href="stations/sayamashi.html">狭山市駅</a>
+        </div>
+        <div class="line-part" id="joban-2"><h3>水戸駅 〜 内郷駅</h3>
+          <div class="line-stations">
+          <a href="stations/mito.html" data-reading="みと" data-gates="in"><strong>水戸駅</strong><span><small>改札内</small></span></a>
+          <a href="stations/katsuta.html" data-reading="かつた" data-gates="in"><strong>勝田駅</strong><span><small>改札内</small></span></a>
+          <a href="stations/sawa.html" data-reading="さわ" data-gates="in"><strong>佐和駅</strong><span><small>改札内</small></span></a>
+          <a href="stations/tokai.html" data-reading="とうかい" data-gates="in"><strong>東海駅</strong><span><small>改札内</small></span></a>
+          <a href="stations/omika.html" data-reading="おおみか" data-gates="in"><strong>大甕駅</strong><span><small>改札内</small></span></a>
+          <a href="stations/hitachitaga.html" data-reading="ひたちたが" data-gates="in"><strong>常陸多賀駅</strong><span><small>改札内</small></span></a>
+          <a href="stations/hitachi.html" data-reading="ひたち" data-gates="in"><strong>日立駅</strong><span><small>改札内</small></span></a>
+          <a href="stations/ogitsu.html" data-reading="おぎつ" data-gates="in"><strong>小木津駅</strong><span><small>改札内</small></span></a>
+          <a href="stations/juo.html" data-reading="じゅうおう" data-gates="in"><strong>十王駅</strong><span><small>改札内</small></span></a>
+          <a href="stations/takahagi.html" data-reading="たかはぎ" data-gates="in"><strong>高萩駅</strong><span><small>改札内</small></span></a>
+          <a href="stations/minaminakago.html" data-reading="みなみなかごう" data-gates="out"><strong>南中郷駅</strong><span><small class="outside">改札外</small></span></a>
+          <a href="stations/isohara.html" data-reading="いそはら" data-gates="in"><strong>磯原駅</strong><span><small>改札内</small></span></a>
+          <a href="stations/otsuko.html" data-reading="おおつこう" data-gates="out"><strong>大津港駅</strong><span><small class="outside">改札外</small></span></a>
+          <a href="stations/nakoso.html" data-reading="なこそ" data-gates="out"><strong>勿来駅</strong><span><small class="outside">改札外</small></span></a>
+          <a href="stations/ueda.html" data-reading="うえだ" data-gates="in"><strong>植田駅</strong><span><small>改札内</small></span></a>
+          <a href="stations/izumi.html" data-reading="いずみ" data-gates="in"><strong>泉駅</strong><span><small>改札内</small></span></a>
+          <a href="stations/yumoto.html" data-reading="ゆもと" data-gates="in"><strong>湯本駅</strong><span><small>改札内</small></span></a>
+          <a href="stations/uchigo.html" data-reading="うちごう" data-gates="out"><strong>内郷駅</strong><span><small class="outside">改札外</small></span></a>
           </div>
-        </section>
-        <section class="line-card" data-line-id="jr-yokohama">
-          <h2>JR横浜線</h2>
-          <div class="line-stations" aria-label="JR横浜線の掲載駅">
-            <a href="stations/machida.html">町田駅</a>
+        </div>
+        <div class="line-part" id="joban-3"><h3>いわき駅 〜 磐城太田駅</h3>
+          <div class="line-stations">
+          <a href="stations/iwaki.html" data-reading="いわき" data-gates="in"><strong>いわき駅</strong><span><small>改札内</small></span></a>
+          <a href="stations/kusano.html" data-reading="くさの" data-gates="out"><strong>草野駅</strong><span><small class="outside">改札外</small></span></a>
+          <a href="stations/yotsukura.html" data-reading="よつくら" data-gates="out"><strong>四ツ倉駅</strong><span><small class="outside">改札外</small></span></a>
+          <a href="stations/hisanohama.html" data-reading="ひさのはま" data-gates="out"><strong>久ノ浜駅</strong><span><small class="outside">改札外</small></span></a>
+          <a href="stations/suetsugi.html" data-reading="すえつぎ" data-gates="out"><strong>末続駅</strong><span><small class="outside">改札外</small></span></a>
+          <a href="stations/hirono.html" data-reading="ひろの" data-gates="out"><strong>広野駅</strong><span><small class="outside">改札外</small></span></a>
+          <a href="stations/j-village.html" data-reading="じぇいびれっじ" data-gates="out"><strong>Jヴィレッジ駅<em>要確認</em></strong><span><small class="outside">改札外</small></span></a>
+          <a href="stations/kido.html" data-reading="きど" data-gates="out"><strong>木戸駅</strong><span><small class="outside">改札外</small></span></a>
+          <a href="stations/tatsuta.html" data-reading="たつた" data-gates="out"><strong>竜田駅</strong><span><small class="outside">改札外</small></span></a>
+          <a href="stations/tomioka.html" data-reading="とみおか" data-gates="out"><strong>富岡駅</strong><span><small class="outside">改札外</small></span></a>
+          <a href="stations/yonomori.html" data-reading="よのもり" data-gates="out"><strong>夜ノ森駅</strong><span><small class="outside">改札外</small></span></a>
+          <a href="stations/ono.html" data-reading="おおの" data-gates="out"><strong>大野駅</strong><span><small class="outside">改札外</small></span></a>
+          <a href="stations/futaba.html" data-reading="ふたば" data-gates="out"><strong>双葉駅</strong><span><small class="outside">改札外</small></span></a>
+          <a href="stations/namie.html" data-reading="なみえ" data-gates="in"><strong>浪江駅</strong><span><small>改札内</small></span></a>
+          <a href="stations/momouchi.html" data-reading="ももうち" data-gates="out"><strong>桃内駅</strong><span><small class="outside">改札外</small></span></a>
+          <a href="stations/odaka.html" data-reading="おだか" data-gates="out"><strong>小高駅</strong><span><small class="outside">改札外</small></span></a>
+          <a href="stations/iwakiota.html" data-reading="いわきおおた" data-gates="out"><strong>磐城太田駅</strong><span><small class="outside">改札外</small></span></a>
           </div>
-        </section>
-        <section class="line-card" data-line-id="odakyu-odawara">
-          <h2>小田急小田原線</h2>
-          <div class="line-stations" aria-label="小田急小田原線の掲載駅">
-            <a href="stations/machida.html">町田駅</a>
+        </div>
+        <div class="line-part" id="joban-4"><h3>原ノ町駅 〜 仙台駅</h3>
+          <div class="line-stations">
+          <a href="stations/haranomachi.html" data-reading="はらのまち" data-gates="in"><strong>原ノ町駅</strong><span><small>改札内</small></span></a>
+          <a href="stations/kashima.html" data-reading="かしま" data-gates="out"><strong>鹿島駅</strong><span><small class="outside">改札外</small></span></a>
+          <a href="stations/nittaki.html" data-reading="にったき" data-gates="in"><strong>日立木駅<em>要確認</em></strong><span><small>改札内</small></span></a>
+          <a href="stations/soma.html" data-reading="そうま" data-gates="in"><strong>相馬駅</strong><span><small>改札内</small></span></a>
+          <a href="stations/komagamine.html" data-reading="こまがみね" data-gates="out"><strong>駒ケ嶺駅</strong><span><small class="outside">改札外</small></span></a>
+          <a href="stations/shinchi.html" data-reading="しんち" data-gates="in"><strong>新地駅</strong><span><small>改札内</small></span></a>
+          <a href="stations/sakamoto.html" data-reading="さかもと" data-gates="in"><strong>坂元駅</strong><span><small>改札内</small></span></a>
+          <a href="stations/yamashita.html" data-reading="やました" data-gates="in"><strong>山下駅</strong><span><small>改札内</small></span></a>
+          <a href="stations/hamayoshida.html" data-reading="はまよしだ" data-gates="out"><strong>浜吉田駅</strong><span><small class="outside">改札外</small></span></a>
+          <a href="stations/watari.html" data-reading="わたり" data-gates="out"><strong>亘理駅</strong><span><small class="outside">改札外</small></span></a>
+          <a href="stations/okuma.html" data-reading="おおくま" data-gates="out"><strong>逢隈駅</strong><span><small class="outside">改札外</small></span></a>
+          <a href="stations/iwanuma.html" data-reading="いわぬま" data-gates="in"><strong>岩沼駅</strong><span><small>改札内</small></span></a>
+          <a href="stations/tatekoshi.html" data-reading="たてこし" data-gates="out"><strong>館腰駅</strong><span><small class="outside">改札外</small></span></a>
+          <a href="stations/natori.html" data-reading="なとり" data-gates="in"><strong>名取駅</strong><span><small>改札内</small></span></a>
+          <a href="stations/minamisendai.html" data-reading="みなみせんだい" data-gates="in"><strong>南仙台駅</strong><span><small>改札内</small></span></a>
+          <a href="stations/taishido.html" data-reading="たいしどう" data-gates="in"><strong>太子堂駅</strong><span><small>改札内</small></span></a>
+          <a href="stations/nagamachi.html" data-reading="ながまち" data-gates="in"><strong>長町駅</strong><span><small>改札内</small></span></a>
+          <a href="stations/sendai.html" data-reading="せんだい" data-gates="in"><strong>仙台駅</strong><span><small>改札内</small></span></a>
           </div>
-        </section>
-        <section class="line-card" data-line-id="tokyu-meguro">
-          <h2>東急目黒線</h2>
-          <div class="line-stations" aria-label="東急目黒線の掲載駅">
-            <a href="stations/musashikoyama.html">武蔵小山駅</a>
+        </div>
+        <a class="back" href="#line-list">絞り込みに戻る ↑</a>
+      </section>
+      <section class="line-card" data-line-id="tobu-urbanpark" id="tobu-urbanpark">
+        <h2>東武アーバンパークライン<small>8駅</small></h2>
+        <div class="line-part" id="tobu-urbanpark-0">
+          <div class="line-stations">
+          <a href="stations/omiya.html" data-reading="おおみや" data-gates="inout"><strong>大宮駅</strong><span><small>改札内</small><small class="outside">改札外</small></span></a>
+          <a href="stations/kitamiya.html" data-reading="きたおおみや" data-gates="out"><strong>北大宮駅</strong><span><small class="outside">改札外</small></span></a>
+          <a href="stations/omiyakoen.html" data-reading="おおみやこうえん" data-gates="in"><strong>大宮公園駅</strong><span><small>改札内</small></span></a>
+          <a href="stations/owada.html" data-reading="おおわだ" data-gates="in"><strong>大和田駅</strong><span><small>改札内</small></span></a>
+          <a href="stations/nanasato.html" data-reading="ななさと" data-gates="in"><strong>七里駅</strong><span><small>改札内</small></span></a>
+          <a href="stations/iwatsuki.html" data-reading="いわつき" data-gates="inout"><strong>岩槻駅</strong><span><small>改札内</small><small class="outside">改札外</small></span></a>
+          <a href="stations/kasukabe.html" data-reading="かすかべ" data-gates="inout"><strong>春日部駅</strong><span><small>改札内</small><small class="outside">改札外</small></span></a>
+          <a href="stations/kashiwa.html" data-reading="かしわ" data-gates="in"><strong>柏駅</strong><span><small>改札内</small></span></a>
           </div>
-        </section>
-        <section class="line-card" data-line-id="jr-musashino">
-          <h2>JR武蔵野線</h2>
-          <div class="line-stations" aria-label="JR武蔵野線の掲載駅">
-            <a href="stations/higashimatsudo.html">東松戸駅</a>
+        </div>
+        <a class="back" href="#line-list">絞り込みに戻る ↑</a>
+      </section>
+      <section class="line-card" data-line-id="seibu-shinjuku" id="seibu-shinjuku">
+        <h2>西武新宿線<small>1駅</small></h2>
+        <div class="line-part" id="seibu-shinjuku-0">
+          <div class="line-stations">
+          <a href="stations/sayamashi.html" data-reading="さやまし" data-gates="inout"><strong>狭山市駅</strong><span><small>改札内</small><small class="outside">改札外</small></span></a>
           </div>
-        </section>
-        <section class="line-card" data-line-id="hokuso">
-          <h2>北総線（成田スカイアクセス線）</h2>
-          <div class="line-stations" aria-label="北総線（成田スカイアクセス線）の掲載駅">
-            <a href="stations/higashimatsudo.html">東松戸駅</a>
+        </div>
+        <a class="back" href="#line-list">絞り込みに戻る ↑</a>
+      </section>
+      <section class="line-card" data-line-id="jr-yokohama" id="jr-yokohama">
+        <h2>JR横浜線<small>1駅</small></h2>
+        <div class="line-part" id="jr-yokohama-0">
+          <div class="line-stations">
+          <a href="stations/machida.html" data-reading="まちだ" data-gates="inout"><strong>町田駅</strong><span><small>改札内</small><small class="outside">改札外</small></span></a>
           </div>
-        </section>
-      </div>
-      <p class="line-note">乗り換え駅では、利用する路線と改札の位置を確認してからトイレをお選びください。</p>
+        </div>
+        <a class="back" href="#line-list">絞り込みに戻る ↑</a>
+      </section>
+      <section class="line-card" data-line-id="odakyu-odawara" id="odakyu-odawara">
+        <h2>小田急小田原線<small>2駅</small></h2>
+        <div class="line-part" id="odakyu-odawara-0">
+          <div class="line-stations">
+          <a href="stations/shinjuku.html" data-reading="しんじゅく" data-gates="inout"><strong>新宿駅</strong><span><small>改札内</small><small class="outside">改札外</small></span></a>
+          <a href="stations/machida.html" data-reading="まちだ" data-gates="inout"><strong>町田駅</strong><span><small>改札内</small><small class="outside">改札外</small></span></a>
+          </div>
+        </div>
+        <a class="back" href="#line-list">絞り込みに戻る ↑</a>
+      </section>
+      <section class="line-card" data-line-id="tokyu-meguro" id="tokyu-meguro">
+        <h2>東急目黒線<small>2駅</small></h2>
+        <div class="line-part" id="tokyu-meguro-0">
+          <div class="line-stations">
+          <a href="stations/musashikoyama.html" data-reading="むさしこやま" data-gates="inout"><strong>武蔵小山駅</strong><span><small>改札内</small><small class="outside">改札外</small></span></a>
+          <a href="stations/musashikosugi.html" data-reading="むさしこすぎ" data-gates="inout"><strong>武蔵小杉駅</strong><span><small>改札内</small><small class="outside">改札外</small></span></a>
+          </div>
+        </div>
+        <a class="back" href="#line-list">絞り込みに戻る ↑</a>
+      </section>
+      <section class="line-card" data-line-id="jr-musashino" id="jr-musashino">
+        <h2>JR武蔵野線<small>2駅</small></h2>
+        <div class="line-part" id="jr-musashino-0">
+          <div class="line-stations">
+          <a href="stations/musashiurawa.html" data-reading="むさしうらわ" data-gates="in"><strong>武蔵浦和駅</strong><span><small>改札内</small></span></a>
+          <a href="stations/higashimatsudo.html" data-reading="ひがしまつど" data-gates="in"><strong>東松戸駅</strong><span><small>改札内</small></span></a>
+          </div>
+        </div>
+        <a class="back" href="#line-list">絞り込みに戻る ↑</a>
+      </section>
+      <section class="line-card" data-line-id="hokuso" id="hokuso">
+        <h2>北総線（成田スカイアクセス線）<small>1駅</small></h2>
+        <div class="line-part" id="hokuso-0">
+          <div class="line-stations">
+          <a href="stations/higashimatsudo.html" data-reading="ひがしまつど" data-gates="in"><strong>東松戸駅</strong><span><small>改札内</small></span></a>
+          </div>
+        </div>
+        <a class="back" href="#line-list">絞り込みに戻る ↑</a>
+      </section>
+      <!-- /directory -->
     </main>
 
     <footer>
@@ -321,32 +332,6 @@
     </footer>
   </div>
 
-  <script src="stations-data.js"></script>
-  <script>
-    "use strict";
-    (() => {
-      const stations = window.HARAITA_STATIONS || [];
-      const escapeHtml = (value) => String(value)
-        .replaceAll("&", "&amp;")
-        .replaceAll("<", "&lt;")
-        .replaceAll(">", "&gt;")
-        .replaceAll('"', "&quot;")
-        .replaceAll("'", "&#039;");
-
-      document.querySelectorAll("[data-line-id]").forEach((section) => {
-        const lineId = section.dataset.lineId;
-        const matched = stations.filter((station) => station.link && station.lineIds.includes(lineId));
-        const list = section.querySelector(".line-stations");
-        const count = section.querySelector(".line-count");
-
-        count.textContent = `（${matched.length}駅）`;
-        list.innerHTML = matched.map((station) => {
-          const name = escapeHtml(station.name);
-          if (!station.link) return `<span>${name}</span>`;
-          return `<a href="${escapeHtml(station.link)}">${name}</a>`;
-        }).join("");
-      });
-    })();
-  </script>
+  <script src="lines.js"></script>
 </body>
 </html>

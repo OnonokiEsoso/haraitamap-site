@@ -3,12 +3,13 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>品川駅｜腹痛持ちのための駅トイレマップ</title>
+<title>品川駅のトイレ｜JR改札内・港南口の改札外・新幹線｜腹痛マップ</title>
 <link rel="icon" type="image/png" sizes="48x48" href="../favicon-48x48.png" />
 <link rel="shortcut icon" href="../favicon-48x48.png" />
 <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png" />
 <link rel="icon" type="image/png" sizes="512x512" href="../favicon-512x512.png" />
-<meta name="description" content="品川駅のトイレ情報ページ。場所・きれい度・大の空きの可能性/小の空きの可能性・新しさを掲載。腹痛持ちのための駅トイレマップ。" />
+<meta name="description" content="品川駅のトイレ案内。JR改札内なら2階の中央改札側か北改札側へ。改札外では港南口のアトレ品川にトイレがあります。新幹線は南・北の乗換口から選べます。" />
+<link rel="canonical" href="https://haraitamap.com/stations/shinagawa" />
 <link rel="stylesheet" href="../station-page-garden-v3.css" />
 <link rel="stylesheet" href="../station-route-nav.css" />
 <style>
@@ -159,6 +160,7 @@
 
 </style>
 <link rel="stylesheet" href="../station-next.css" />
+<link rel="stylesheet" href="../station-shortcuts.css" />
 </head>
 <body class="station-page-tokyo station-page-shinagawa">
   <header class="site-header"><div class="container header-inner"><a class="brand" href="../index.html" aria-label="駅検索へ戻る"><img class="brand-icon" src="../favicon-512x512.png" alt="" width="52" height="52" /><span class="brand-copy"><small>HARAITA MAP / STATION GUIDE</small><strong>腹痛持ちのための駅トイレマップ</strong></span></a><nav class="nav" aria-label="主要メニュー"><a href="../index.html"><span>01</span>駅を探す</a><a href="#toilet-list"><span>02</span>候補一覧</a><a class="nav-accent" href="#station-report"><span>03</span>情報提供</a></nav></div></header>
@@ -167,6 +169,17 @@
       <div class="section-head station-title"><div class="station-plaque"><span>STATION</span><h2>品川駅</h2><b>SHINA</b></div><div class="station-title-copy"><p>STATION TOILET GUIDE</p><h1>品川駅のトイレ案内</h1><div class="station-lines" aria-label="主な路線">
             <span>JR常磐線</span>
           </div></div><a class="back-to-search" href="../index.html">駅を検索し直す<span aria-hidden="true">→</span></a></div>
+      <nav class="station-shortcuts" aria-label="改札と路線から選ぶ">
+        <p>JR改札内なら2階の中央改札側か北改札側へ。改札外では港南口のアトレ品川にトイレがあります。新幹線は南・北の乗換口から選べます。</p>
+        <div><a href="#shinagawa-toilet-atre"><small class="outside">改札外</small>港南口 アトレ品川</a>
+          <a href="#shinagawa-toilet-1"><small class="inside">改札内</small>JR中央改札</a>
+          <a href="#shinagawa-toilet-2"><small class="inside">改札内</small>JR北改札</a>
+          <a href="#shinagawa-toilet-3"><small class="inside">改札内</small>新幹線 南口</a>
+          <a href="#shinagawa-toilet-4"><small class="inside">改札内</small>新幹線 北口</a>
+          <a href="#shinagawa-toilet-5"><small class="inside">改札内</small>京急</a>
+          <a href="#shinagawa-toilet-6"><small class="inside">改札内</small>エキュート品川</a></div>
+        <a href="#toilet-list">すべての候補を見る ↓</a>
+      </nav>
       <!-- 駅を検索し直すのすぐ下：路線図ナビ -->
       <section class="station-route-nav" id="station-route-nav" aria-label="沿線の駅のおすすめ度">
         <header class="srn-header">
@@ -189,11 +202,12 @@
       </section>
       <section class="station-overview" aria-label="品川駅の掲載候補概要">
         <div class="overview-grid">
-          <div class="overview-count"><span>掲載候補</span><strong>6<small>か所</small></strong><p>1F 改札内 5か所 / 2F 改札内 1か所</p></div>
+          <div class="overview-count"><span>掲載候補</span><strong>7<small>か所</small></strong><p>改札内6か所 / 改札外は港南口のアトレ品川</p></div>
           <div class="shinagawa-location-picker">
             <div class="shinagawa-location-heading"><div><span>まず確認したい候補</span><div class="shinagawa-location-prompt">大まかな場所を選択してね</div></div><em>おすすめ</em></div>
             <div class="shinagawa-location-body">
               <nav class="shinagawa-location-links" aria-label="現在地からトイレを探す">
+                <a href="#shinagawa-toilet-atre">港南口・改札外 <span aria-hidden="true">→</span></a>
                 <a href="#shinagawa-toilet-1">JR中央改札 <span aria-hidden="true">→</span></a>
                 <a href="#shinagawa-toilet-2">JR北改札 <span aria-hidden="true">→</span></a>
                 <a href="#shinagawa-toilet-3">新幹線・南側 <span aria-hidden="true">→</span></a>
@@ -206,36 +220,36 @@
         </div>
       </section>
       <div class="list-toolbar" id="toilet-list"><div class="list-heading"><span class="list-number">01</span><div><p>TOILET LOCATIONS</p><h2>トイレ候補一覧</h2></div></div><div class="sort-controls" style="margin:12px 0 16px;"><label for="shinagawa-sort" class="muted" style="margin-right:8px;">並び替え</label><select id="shinagawa-sort" aria-label="並び替え"><option value="recommend">おすすめ度順</option><option value="clean">きれい度順</option><option value="big">大期待値順</option><option value="small">小期待度順</option><option value="newness">新しさ順</option></select></div></div>
-      <div class="card" id="shinagawa-toilet-1" data-ticket-gate="inside"><div class="card-body"><h3>1F 改札内 JR 中央改札内</h3><dl class="kv">
-        <div><dt>場所</dt><dd>JR中央改札内。中央改札を入った先のメインコンコース側で、京急のりかえ口・エキュート品川方面に寄った位置にある在来線側の大きなトイレです。</dd></div>
-        <div><dt>行き方</dt><dd>中央改札を入って、京急線のりかえ口やエキュート品川方面を目印に少し進めば見つけやすいです。</dd></div>
+      <div class="card" id="shinagawa-toilet-1" data-ticket-gate="inside"><div class="card-body"><h3>JR 2階・中央改札内</h3><dl class="kv">
+        <div><dt>場所</dt><dd>中央改札内のエキュート品川側、9・10番線方面です。</dd></div>
+        <div><dt>行き方</dt><dd>中央改札を入ったらエキュート品川の方向へ。9・10番線の階段から11・12番線に向かう途中に男女別と車いす対応の表示があります。</dd></div>
         <div><dt>おすすめ度</dt><dd>★★★★★</dd></div>
         <div><dt>トイレの<br>きれい度</dt><dd>★★★★★</dd></div>
         <div><dt>大期待値</dt><dd>★★★★☆</dd></div>
         <div><dt>小期待値</dt><dd>★★★★★</dd></div>
         <div><dt>トイレの<br>新しさ</dt><dd>新しい</dd></div>
       </dl></div></div>
-      <div class="card" id="shinagawa-toilet-2" data-ticket-gate="inside"><div class="card-body"><h3>1F 改札内 JR 北改札内</h3><dl class="kv">
-        <div><dt>場所</dt><dd>JR北改札内。北改札を入った先のコンコース側で、1〜5番線寄りにあるトイレです。</dd></div>
-        <div><dt>行き方</dt><dd>北改札を入って、山手線・京浜東北線ホーム側を目印に進めば見つけやすいです。</dd></div>
+      <div class="card" id="shinagawa-toilet-2" data-ticket-gate="inside"><div class="card-body"><h3>JR 2階・北改札内</h3><dl class="kv">
+        <div><dt>場所</dt><dd>北改札内の5・6番線と7番線の階段の間です。</dd></div>
+        <div><dt>行き方</dt><dd>ホームから北改札側へ上がり、改札を通る前に5・6番線の階段側を確認してください。</dd></div>
         <div><dt>おすすめ度</dt><dd>★★★☆☆</dd></div>
         <div><dt>トイレの<br>きれい度</dt><dd>★★★☆☆</dd></div>
         <div><dt>大期待値</dt><dd>★★☆☆☆</dd></div>
         <div><dt>小期待値</dt><dd>★★★☆☆</dd></div>
         <div><dt>トイレの<br>新しさ</dt><dd>普通</dd></div>
       </dl></div></div>
-      <div class="card" id="shinagawa-toilet-3" data-ticket-gate="inside"><div class="card-body"><h3>1F 改札内 東海道新幹線 南口トイレ</h3><dl class="kv">
-        <div><dt>場所</dt><dd>新幹線改札内の南口側。新幹線南口改札・南乗換口改札の近くにあるトイレです。</dd></div>
-        <div><dt>行き方</dt><dd>新幹線の南口改札か南乗換口改札を目印に入って、その近くのコンコースを探せばOKです。</dd></div>
+      <div class="card" id="shinagawa-toilet-3" data-ticket-gate="inside"><div class="card-body"><h3>東海道新幹線 2階・南口</h3><dl class="kv">
+        <div><dt>場所</dt><dd>南乗換口から21・22番線へ向かう通路付近です。</dd></div>
+        <div><dt>行き方</dt><dd>在来線から新幹線南乗換口を通ったら、21・22番線に下りる階段の手前を確認してください。</dd></div>
         <div><dt>おすすめ度</dt><dd>★★★★★</dd></div>
         <div><dt>トイレの<br>きれい度</dt><dd>★★★★☆</dd></div>
         <div><dt>大期待値</dt><dd>★★★★☆</dd></div>
         <div><dt>小期待値</dt><dd>★★★★☆</dd></div>
         <div><dt>トイレの<br>新しさ</dt><dd>普通</dd></div>
       </dl></div></div>
-      <div class="card" id="shinagawa-toilet-4" data-ticket-gate="inside"><div class="card-body"><h3>1F 改札内 東海道新幹線 北口トイレ</h3><dl class="kv">
-        <div><dt>場所</dt><dd>新幹線改札内の北口側。新幹線北口改札・北乗換口改札の近くにあるトイレです。</dd></div>
-        <div><dt>行き方</dt><dd>新幹線北口改札か北乗換口改札を目印に進めば見つけやすいです。</dd></div>
+      <div class="card" id="shinagawa-toilet-4" data-ticket-gate="inside"><div class="card-body"><h3>東海道新幹線 2階・北口</h3><dl class="kv">
+        <div><dt>場所</dt><dd>北乗換口から21・22番線方面に進んだ先です。</dd></div>
+        <div><dt>行き方</dt><dd>東海道新幹線の北乗換口から新幹線側へ入り、21・22番線の階段に沿って進んでください。</dd></div>
         <div><dt>おすすめ度</dt><dd>★★★★★</dd></div>
         <div><dt>トイレの<br>きれい度</dt><dd>★★★★☆</dd></div>
         <div><dt>大期待値</dt><dd>★★★☆☆</dd></div>
@@ -260,6 +274,12 @@
         <div><dt>小期待値</dt><dd>★★☆☆☆</dd></div>
         <div><dt>トイレの<br>新しさ</dt><dd>新しい</dd></div>
       </dl></div></div>
+      <div class="card" id="shinagawa-toilet-atre" data-ticket-gate="outside" data-unrated><div class="card-body"><h3>改札外 港南口・アトレ品川</h3><dl class="kv">
+        <div><dt>場所</dt><dd>アトレ品川の2・3・4階。車いす対応トイレは2階にあります。</dd></div>
+        <div><dt>行き方</dt><dd>JRの改札を出たら港南口方面へ。アトレ品川の2階に入り、館内のトイレ表示を確認してください。</dd></div>
+        <div><dt>利用時間</dt><dd>施設の営業時間にご注意ください。<a href="https://www.atre.co.jp/shinagawa/service/">公式の館内案内を見る ↗</a></dd></div>
+      </dl></div></div>
+      <aside class="station-sources">参照資料（2026年12月28日確認） <a href="https://www.jreast.co.jp/estation/stations/788.html" target="_blank" rel="noopener noreferrer">JR品川駅構内図 ↗</a></aside>
       <section class="station-report" id="station-report">
         <span class="seal">情</span>
         <div>
@@ -281,7 +301,7 @@
           <div><h3>同じ路線のおすすめ</h3><a href="shimbashi.html"><strong>新橋駅</strong><small><b>JR常磐線</b> <b>★4/5</b> <b>直線 約4.5km</b></small><span aria-hidden="true">→</span></a><a href="tokyo.html"><strong>東京駅</strong><small><b>JR常磐線</b> <b>★4/5</b> <b>直線 約6.3km</b></small><span aria-hidden="true">→</span></a></div></div>
         <p>★は当サイトの駅おすすめ度です。現在の空き状況はわかりません。</p>
         <div class="station-next-actions">
-          <a href="../lines.html">路線別の駅一覧 →</a>
+          <a href="../lines.html?line=joban">JR常磐線の駅一覧 →</a>
           <a href="../index.html#search-panel">駅名・現在地で探す →</a>
         </div>
       </nav>
@@ -404,6 +424,7 @@
     };
 
     const recommendScore = (card) => {
+      if (card.hasAttribute("data-unrated")) return -1;
       const a = toStarCount(getMetricValue(card, "トイレのきれい度"));
       const b = toStarCount(getMetricValue(card, "大期待値"));
       const c = toStarCount(getMetricValue(card, "小期待値"));
@@ -777,7 +798,7 @@
           { "@type": "PropertyValue", "name": "大期待値", "value": big },
           { "@type": "PropertyValue", "name": "小期待値", "value": small },
           { "@type": "PropertyValue", "name": "新しさ", "value": newness }
-        ]
+        ].filter(prop => !card.hasAttribute("data-unrated") || prop.name === "改札内外")
       };
     });
 

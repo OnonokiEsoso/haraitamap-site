@@ -1,0 +1,46 @@
+.line-index-main {
+  width: min(100% - 24px, 1060px);
+  margin: 18px auto 48px;
+}
+.line-index-main, .line-part, .line-card { scroll-margin-top: 136px; }
+.line-index-hero, .line-card, #empty {
+  border: 1px solid var(--line);
+  background: var(--white);
+  margin-bottom: 18px;
+  padding: clamp(14px, 3vw, 26px);
+}
+.line-index-hero { border-top: 5px solid #75674e; }
+.line-index-main :is(h1,h2,h3,p) { margin: 0; color: var(--forest); }
+.line-index-main h1 { font: bold clamp(1.24rem, 4vw, 1.8rem)/1.45 "Yu Mincho", serif; }
+.line-index-hero p { font-size: .84rem; line-height: 1.65; color: #48584f; }
+#filters { display: grid; gap: 10px; grid-template-columns: repeat(2,minmax(0,1fr)); margin-top: 14px; }
+#filters :is(select,input[type=search]) {
+  width: 100%; min-width: 0; padding: 10px; border: 1px solid #818e81;
+  background: #fff; font-size: 1rem; color: var(--forest); min-height: 46px;
+}
+#filters fieldset { min-width: 0; margin: 0; padding: 0; border: none; display: flex; gap: 4px; }
+#filters legend, #filters input[type=radio] { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; }
+#filters label, .jump a {
+  display: grid; place-items: center; min-height: 44px; background: var(--washi);
+  border: 1px solid var(--line); color: var(--forest); font-weight: bold; font-size: .9rem; cursor: pointer;
+}
+#filters label { flex: 1; }
+#filters label:has(:checked) { background: var(--forest); color: white; }
+#filters label:has(:focus-visible), .line-index-main a:focus-visible { outline: 2px solid var(--seal); outline-offset: 1px; }
+.matches { display: flex; justify-content: space-between; align-items: center; color: var(--forest); }
+.matches button, .line-card .back { border: none; background: transparent; min-height: 44px; text-decoration: underline; text-underline-offset: 4px; color: var(--forest); font-size: .86rem; cursor: pointer; }
+.line-card { border-top: 4px solid var(--forest); padding-bottom: 6px; }
+.line-card h2 { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 1.16rem; }
+.line-card h2 small { white-space: nowrap; font-size: .9rem; }
+.line-card h3 { font-size: .96rem; border-left: 4px solid var(--seal); padding-left: 10px; margin-top: 20px; }
+.line-stations, .jump { display: grid; gap: 7px; margin-top: 12px; grid-template-columns: repeat(auto-fit,minmax(min(100%,280px),1fr)); }
+.line-stations a { display: flex; align-items: center; justify-content: space-between; gap: 4px; min-height: 52px; padding: 8px 10px; background: #f5f2e8; border: 1px solid var(--sand); color: var(--forest); }
+.line-stations a::after { content: '›'; font-size: 1.15rem; }
+.line-stations span { margin-left: auto; display: flex; gap: 4px; }
+.line-stations small { white-space: nowrap; font-size: .78rem; background: var(--forest); color: white; padding: 3px 6px; }
+.line-stations .outside { background: #96412f; }
+.line-stations em { display: inline-block; font-size: .75rem; color: #963d2a; margin-left: 6px; font-style: normal; }
+.line-card a:hover { border-color: var(--forest); text-decoration: underline; }
+.line-card .back { display: inline-flex; align-items: center; }
+.jump { grid-template-columns: repeat(auto-fit,minmax(125px,1fr)); }
+@media (max-width: 650px) { #filters { grid-template-columns: minmax(0,1fr); gap: 7px; } }

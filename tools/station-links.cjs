@@ -53,12 +53,15 @@ function linksFor(current, html) {
     group(picks.length ? '同じ路線のおすすめ' : '同じ路線のほかの駅', routeLinks)
   ].filter(Boolean);
   if (!groups.length) throw Error(current.name);
+  const lineLink = current.lineIds.length === 1
+    ? '<a href="../lines.html?line=' + current.lineIds[0] + '">' + escape(current.lines[0]) + 'の駅一覧 →</a>'
+    : '<a href="../lines.html">路線別の駅一覧 →</a>';
   const note = picks.length ? '<p>★は当サイトの駅おすすめ度です。現在の空き状況はわかりません。</p>' : '';
   return `<nav class="station-next" aria-label="ほかのトイレを探す">
         <h2>ほかのトイレを探す</h2>
         <div class="station-next-grid">${groups.join('\n          ')}</div>
 ${note ? "        " + note + "\n" : ""}        <div class="station-next-actions">
-          <a href="../lines.html">路線別の駅一覧 →</a>
+          ${lineLink}
           <a href="../index.html#search-panel">駅名・現在地で探す →</a>
         </div>
       </nav>`;

@@ -13,7 +13,7 @@
 
   <!-- 駅別トイレ案内 -->
   <url><loc>https://haraitamap.com/stations/abiko</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://haraitamap.com/stations/akabane</loc><lastmod>2026-03-08</lastmod></url>
+  <url><loc>https://haraitamap.com/stations/akabane</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://haraitamap.com/stations/akatsuka</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://haraitamap.com/stations/arakawaoki</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://haraitamap.com/stations/ayase</loc><lastmod>2026-09-16</lastmod></url>
@@ -76,7 +76,7 @@
   <url><loc>https://haraitamap.com/stations/musashikoyama</loc></url>
   <url><loc>https://haraitamap.com/stations/musashiurawa</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://haraitamap.com/stations/nagamachi</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://haraitamap.com/stations/nagoya</loc><lastmod>2026-03-08</lastmod></url>
+  <url><loc>https://haraitamap.com/stations/nagoya</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://haraitamap.com/stations/nakaurawa</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://haraitamap.com/stations/nakoso</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://haraitamap.com/stations/namie</loc><lastmod>2026-12-27</lastmod></url>
@@ -86,11 +86,11 @@
   <url><loc>https://haraitamap.com/stations/nishioi</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://haraitamap.com/stations/nittaki</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://haraitamap.com/stations/odaka</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://haraitamap.com/stations/ofuna</loc><lastmod>2026-03-08</lastmod></url>
+  <url><loc>https://haraitamap.com/stations/ofuna</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://haraitamap.com/stations/ogitsu</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://haraitamap.com/stations/okuma</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://haraitamap.com/stations/omika</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://haraitamap.com/stations/omiya</loc><lastmod>2026-03-08</lastmod></url>
+  <url><loc>https://haraitamap.com/stations/omiya</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://haraitamap.com/stations/omiyakoen</loc><lastmod>2026-09-16</lastmod></url>
   <url><loc>https://haraitamap.com/stations/ono</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://haraitamap.com/stations/osaki</loc><lastmod>2026-03-08</lastmod></url>
@@ -101,11 +101,11 @@
   <url><loc>https://haraitamap.com/stations/sawa</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://haraitamap.com/stations/sayamashi</loc></url>
   <url><loc>https://haraitamap.com/stations/sendai</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://haraitamap.com/stations/shibuya</loc><lastmod>2026-03-08</lastmod></url>
+  <url><loc>https://haraitamap.com/stations/shibuya</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://haraitamap.com/stations/shimbashi</loc><lastmod>2026-03-08</lastmod></url>
-  <url><loc>https://haraitamap.com/stations/shinagawa</loc><lastmod>2026-03-08</lastmod></url>
+  <url><loc>https://haraitamap.com/stations/shinagawa</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://haraitamap.com/stations/shinchi</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://haraitamap.com/stations/shinjuku</loc><lastmod>2026-03-08</lastmod></url>
+  <url><loc>https://haraitamap.com/stations/shinjuku</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://haraitamap.com/stations/shinkawasaki</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://haraitamap.com/stations/soma</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://haraitamap.com/stations/suetsugi</loc><lastmod>2026-12-28</lastmod></url>
@@ -118,23 +118,23 @@
   <url><loc>https://haraitamap.com/stations/toda</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://haraitamap.com/stations/todakoen</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://haraitamap.com/stations/tokai</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://haraitamap.com/stations/tokyo</loc><lastmod>2026-03-08</lastmod></url>
+  <url><loc>https://haraitamap.com/stations/tokyo</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://haraitamap.com/stations/tomioka</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://haraitamap.com/stations/tomobe</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://haraitamap.com/stations/toride</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://haraitamap.com/stations/torisawa</loc><lastmod>2026-09-16</lastmod></url>
   <url><loc>https://haraitamap.com/stations/totsuka</loc><lastmod>2026-03-08</lastmod></url>
-  <url><loc>https://haraitamap.com/stations/tsuchiura</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://haraitamap.com/stations/tsuchiura</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://haraitamap.com/stations/uchigo</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://haraitamap.com/stations/uchihara</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://haraitamap.com/stations/ueda</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://haraitamap.com/stations/ueno</loc><lastmod>2026-03-08</lastmod></url>
+  <url><loc>https://haraitamap.com/stations/ueno</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://haraitamap.com/stations/ukimafunado</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://haraitamap.com/stations/urawa</loc><lastmod>2026-03-08</lastmod></url>
   <url><loc>https://haraitamap.com/stations/ushiku</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://haraitamap.com/stations/watari</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://haraitamap.com/stations/yamashita</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://haraitamap.com/stations/yokohama</loc><lastmod>2026-03-08</lastmod></url>
+  <url><loc>https://haraitamap.com/stations/yokohama</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://haraitamap.com/stations/yonohonmachi</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://haraitamap.com/stations/yonomori</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://haraitamap.com/stations/yotsukura</loc><lastmod>2026-12-27</lastmod></url>

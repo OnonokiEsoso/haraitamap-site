@@ -118,6 +118,9 @@
     if (!title || !plaque || !stationName) return;
 
     document.querySelector(".breadcrumb")?.remove();
+    const shortcuts = document.querySelector(".station-shortcuts");
+    const heading = title.querySelector(".station-title-copy h1");
+    if (shortcuts && heading) shortcuts.prepend(heading);
     title.querySelector(".station-title-copy")?.remove();
     title.querySelector(".back-to-search")?.remove();
 
@@ -330,7 +333,7 @@
       });
     });
 
-    if (terminal || document.querySelector('.station-next a[href^="#"]')) {
+    if (terminal || document.querySelector('.station-next a[href^="#"], .station-shortcuts')) {
       // A direct link or browser history may point to a filtered-out card.
       const reveal = hash => {
         const target = cards.find(card => "#" + card.id === hash);
@@ -339,9 +342,9 @@
         sync();
         target.scrollIntoView();
       };
-      document.querySelector(terminal ? ".gate-hint" : ".station-next")?.addEventListener("click", event => {
+      document.querySelectorAll(".gate-hint, .station-next, .station-shortcuts").forEach(nav => nav.addEventListener("click", event => {
         reveal(event.target.closest("a")?.hash);
-      });
+      }));
       window.addEventListener("hashchange", () => reveal(location.hash));
     }
     sync();

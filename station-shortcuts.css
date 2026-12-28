@@ -1,0 +1,48 @@
+.station-shortcuts {
+  margin: 12px 0 20px;
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--forest);
+  background: var(--white);
+  padding: clamp(14px, 2.4vw, 24px);
+  color: var(--forest);
+}
+.station-shortcuts h1 { font-size: 1.25rem; line-height: 1.4; margin: 0 0 8px; }
+.station-shortcuts p { margin: 0 0 14px; font-size: 1rem; line-height: 1.7; color: var(--ink); }
+.station-shortcuts > div {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(190px,1fr));
+  gap: 7px;
+}
+.station-shortcuts div a {
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  border: 1px solid var(--sand);
+  padding: 9px 10px;
+  background: #f5f2e8;
+  font: bold .94rem/1.4 "Yu Gothic",sans-serif;
+  color: var(--forest);
+}
+.station-shortcuts small { padding: 2px 6px; color: white; background: var(--forest); font-size: .76rem; }
+.station-shortcuts .outside { background: #96412f; }
+.station-shortcuts a:hover, .station-shortcuts a:focus-visible { outline: 2px solid var(--seal); }
+.station-shortcuts > a {
+  display: grid;
+  place-items: center;
+  min-height: 46px;
+  margin-top: 10px;
+  background: var(--forest);
+  color: white;
+  font-weight: bold;
+}
+.station-sources { font-size: .9rem; color: var(--forest); }
+.station-sources a { display: inline-block; padding: 13px 6px; text-decoration: underline; }
+@media (max-width: 720px) {
+  .station-shortcuts > div { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .station-page-tokyo .container > .card[id], .station-page-tokyo .list-toolbar { scroll-margin-top: 150px; }
+}
+
+.station-shortcuts .map-link { margin:-8px 0 6px; }
+.station-shortcuts .map-link a { display:inline-flex; align-items:center; min-height:44px; color:var(--forest); font-weight:bold; text-decoration:underline; text-underline-offset:3px; }

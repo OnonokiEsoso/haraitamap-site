@@ -26,7 +26,7 @@ window.HARAITA_STATIONS = [
 
     ],
 
-    "location": "1F 7か所 / B1F 12か所（改札内・改札外）",
+    "location": "丸の内・八重洲・日本橋口・京葉線 / 八重洲口改札外・東京駅一番街地下1階",
 
     "clean": 4,
 
@@ -186,7 +186,11 @@ window.HARAITA_STATIONS = [
 
       "湘南新宿ライン",
 
-      "JR中央線"
+      "JR中央線",
+
+      "埼京線",
+
+      "小田急小田原線"
 
     ],
 
@@ -194,7 +198,11 @@ window.HARAITA_STATIONS = [
 
       "shonan-shinjuku",
 
-      "jr-chuo"
+      "jr-chuo",
+
+      "saikyo",
+
+      "odakyu-odawara"
 
     ],
 
@@ -703,13 +711,17 @@ window.HARAITA_STATIONS = [
 
     "lines": [
 
-      "埼京線"
+      "埼京線",
+
+      "JR武蔵野線"
 
     ],
 
     "lineIds": [
 
-      "saikyo"
+      "saikyo",
+
+      "jr-musashino"
 
     ],
 
@@ -1083,13 +1095,17 @@ window.HARAITA_STATIONS = [
 
     "lines": [
 
-      "湘南新宿ライン"
+      "湘南新宿ライン",
+
+      "埼京線"
 
     ],
 
     "lineIds": [
 
-      "shonan-shinjuku"
+      "shonan-shinjuku",
+
+      "saikyo"
 
     ],
 
@@ -1121,13 +1137,17 @@ window.HARAITA_STATIONS = [
 
     "lines": [
 
-      "湘南新宿ライン"
+      "湘南新宿ライン",
+
+      "埼京線"
 
     ],
 
     "lineIds": [
 
-      "shonan-shinjuku"
+      "shonan-shinjuku",
+
+      "saikyo"
 
     ],
 
@@ -1159,13 +1179,17 @@ window.HARAITA_STATIONS = [
 
     "lines": [
 
-      "湘南新宿ライン"
+      "湘南新宿ライン",
+
+      "埼京線"
 
     ],
 
     "lineIds": [
 
-      "shonan-shinjuku"
+      "shonan-shinjuku",
+
+      "saikyo"
 
     ],
 
@@ -1237,13 +1261,17 @@ window.HARAITA_STATIONS = [
 
     "lines": [
 
-      "湘南新宿ライン"
+      "湘南新宿ライン",
+
+      "東急目黒線"
 
     ],
 
     "lineIds": [
 
-      "shonan-shinjuku"
+      "shonan-shinjuku",
+
+      "tokyu-meguro"
 
     ],
 
@@ -1323,7 +1351,7 @@ window.HARAITA_STATIONS = [
 
     ],
 
-    "location": "構内(中央通路付近) / 構内(南改札付近) / 構外(東口公衆トイレ) / 代案(駅外・ルミネ/高島屋)",
+    "location": "JR地下1階・中央南改札／南改札 / 改札外・東口駅前広場、ルミネ横浜",
 
     "clean": 5,
 
@@ -1475,7 +1503,7 @@ window.HARAITA_STATIONS = [
 
     ],
 
-    "location": "構内(笠間口) / 構内(南改札) / 代案(駅外・ルミネウィング)",
+    "location": "JR2階・笠間口側と南改札側 / 改札外・大船ルミネウィング",
 
     "clean": 4,
 
@@ -5655,7 +5683,7 @@ window.HARAITA_STATIONS = [
 
     ],
 
-    "location": "1F 改札内 5か所 / 2F 改札内 1か所",
+    "location": "JR2階・中央改札と北改札 / 新幹線南口・北口 / 京急・エキュート品川 / 港南口改札外・アトレ品川",
 
     "clean": 4,
 
@@ -6063,13 +6091,17 @@ window.HARAITA_STATIONS = [
 
     "lines": [
 
-      "JR常磐線"
+      "JR常磐線",
+
+      "東武アーバンパークライン"
 
     ],
 
     "lineIds": [
 
-      "joban"
+      "joban",
+
+      "tobu-urbanpark"
 
     ],
 
