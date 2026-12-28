@@ -1034,3 +1034,14 @@ body.station-page-tokyo {
     scroll-behavior: auto !important;
   }
 }
+
+@media (max-width: 420px) {
+  .station-page-tokyo .list-toolbar:has(.sort-controls .station-gate-buttons) {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+}
+@media (max-width: 355px) {
+  .station-page-tokyo .list-toolbar:has(.sort-controls .station-gate-buttons) {
+    grid-template-columns: 1fr;
+  }
+}

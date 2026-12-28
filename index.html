@@ -134,12 +134,19 @@
               </div>
             </div>
 
-            <div class="quick-search" aria-label="主要駅から検索">
+            <div class="quick-search" aria-label="主要駅のトイレ案内">
               <div>
                 <strong>主要駅</strong>
-                <span>QUICK SELECT</span>
+                <a class="line-directory" href="lines.html">路線別の駅一覧 →</a>
               </div>
-              <div class="quick-buttons" id="popular-station-list"></div>
+              <div class="quick-buttons" id="popular-station-list">
+                <a href="stations/tokyo.html" data-station="東京駅">東京駅<span aria-hidden="true">›</span></a>
+                <a href="stations/shinjuku.html" data-station="新宿駅">新宿駅<span aria-hidden="true">›</span></a>
+                <a href="stations/omiya.html" data-station="大宮駅">大宮駅<span aria-hidden="true">›</span></a>
+                <a href="stations/yokohama.html" data-station="横浜駅">横浜駅<span aria-hidden="true">›</span></a>
+                <a href="stations/nagoya.html" data-station="名古屋駅">名古屋駅<span aria-hidden="true">›</span></a>
+                <a href="stations/kashiwa.html" data-station="柏駅">柏駅<span aria-hidden="true">›</span></a>
+              </div>
             </div>
           </div>
         </section>
@@ -383,6 +390,7 @@
 
         try {
           await fetch("/api/station-search", {
+            keepalive: true,
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ stationName })
@@ -585,12 +593,20 @@
         .join("");
 
       function renderQuickStations(names) {
-        quickList.innerHTML = names
-          .map(
-            (name) =>
-              `<button type="button" data-station="${escapeHtml(name)}">${escapeHtml(name)}<span aria-hidden="true">›</span></button>`
-          )
-          .join("");
+        const links = names.map((name) => {
+          const station = stations.find((item) => item.name === name && item.link);
+          if (!station) return null;
+          const link = document.createElement("a");
+          link.href = station.link;
+          link.dataset.station = name;
+          link.textContent = name;
+          const arrow = document.createElement("span");
+          arrow.setAttribute("aria-hidden", "true");
+          arrow.textContent = "›";
+          link.append(arrow);
+          return link;
+        }).filter(Boolean);
+        if (links.length) quickList.replaceChildren(...links);
       }
 
       async function loadPopularStations() {
@@ -603,7 +619,7 @@
           }
 
           const availableStationNames = new Map(
-            stations.map((station) => [normalize(station.name), station.name])
+            stations.filter((station) => station.link).map((station) => [normalize(station.name), station.name])
           );
           const popularNames = data.stations
             .map((station) => availableStationNames.get(normalize(station.station_name || "")))
@@ -642,9 +658,6 @@
       quickList.addEventListener("click", (event) => {
         const button = event.target.closest("[data-station]");
         if (!button) return;
-        stationInput.value = button.dataset.station;
-        lineSelect.value = "";
-        applySearch(button.dataset.station, "");
         recordStationSearch(button.dataset.station);
       });
 

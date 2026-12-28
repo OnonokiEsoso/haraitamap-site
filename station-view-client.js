@@ -126,10 +126,15 @@
     title.style.marginTop = "0";
     title.style.marginBottom = "0";
     title.style.borderTopWidth = "0";
-    title.style.width = "100vw";
+    // Exclude the vertical scrollbar from the full-width station banner.
     title.style.maxWidth = "none";
-    title.style.marginLeft = "calc(50% - 50vw)";
-    title.style.marginRight = "calc(50% - 50vw)";
+    const fitBanner = () => {
+      const width = document.documentElement.clientWidth;
+      title.style.width = width + "px";
+      title.style.marginInline = "calc(50% - " + width / 2 + "px)";
+    };
+    fitBanner();
+    window.addEventListener("resize", fitBanner);
 
     plaque.style.display = "grid";
     plaque.style.gridTemplateColumns = "auto 1fr auto";
@@ -325,7 +330,7 @@
       });
     });
 
-    if (terminal) {
+    if (terminal || document.querySelector('.station-next a[href^="#"]')) {
       // A direct link or browser history may point to a filtered-out card.
       const reveal = hash => {
         const target = cards.find(card => "#" + card.id === hash);
@@ -334,7 +339,7 @@
         sync();
         target.scrollIntoView();
       };
-      document.querySelector(".gate-hint").addEventListener("click", event => {
+      document.querySelector(terminal ? ".gate-hint" : ".station-next")?.addEventListener("click", event => {
         reveal(event.target.closest("a")?.hash);
       });
       window.addEventListener("hashchange", () => reveal(location.hash));

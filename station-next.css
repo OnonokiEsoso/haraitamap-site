@@ -1,0 +1,66 @@
+.station-next {
+  --next-ink: #173c31;
+  width: min(1180px, calc(100% - 40px));
+  margin: 32px auto 48px;
+  padding: clamp(16px, 3vw, 32px);
+  border: 1px solid #adaf9f;
+  border-top: 5px solid var(--next-ink);
+  background: #fffdf7;
+  color: var(--next-ink);
+  font-family: "Yu Gothic", "Hiragino Kaku Gothic ProN", sans-serif;
+}
+.station-next h2 {
+  margin: 0 0 16px;
+  font: bold clamp(1.22rem, 3vw, 1.6rem)/1.4 "Yu Mincho", serif;
+  letter-spacing: .05em;
+}
+.station-next-grid, .station-next-actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+  gap: 18px;
+}
+.station-next h3 {
+  margin: 0;
+  border-left: 4px solid #9b5039;
+  padding-left: 10px;
+  font-size: .95rem;
+  line-height: 1.4;
+}
+.station-next a {
+  color: inherit;
+  text-decoration: none;
+  font-weight: bold;
+}
+.station-next-grid a {
+  margin-top: 8px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  background: #f5f2e8;
+  border: 1px solid #dddacb;
+  padding: 10px 14px;
+  gap: 2px 8px;
+  line-height: 1.5;
+}
+.station-next-grid strong { font-size: 1.05rem; }
+.station-next-grid small { font-size: .85rem; color: #48564b; font-weight: 500; }
+.station-next-grid span { grid-column: 2; grid-row: 1 / 3; font-size: 1.25rem; }
+.station-next p { margin: 12px 0 0; color: #545f52; font-size: .82rem; line-height: 1.6; }
+.station-next-actions { gap: 8px; margin-top: 18px; }
+.station-next-actions a {
+  display: grid;
+  place-items: center;
+  padding: 10px;
+  min-height: 46px;
+  background: var(--next-ink);
+  color: white;
+  font-size: .94rem;
+}
+.station-next a:hover, .station-next a:focus-visible { outline: 2px solid #a64b38; outline-offset: 2px; }
+@media (max-width: 800px) {
+  .station-next { width: calc(100% - 24px); margin: 22px auto 32px; }
+  .station-next-grid a { padding: 9px 12px; }
+  .station-page-tokyo .station-report:last-child { margin-bottom: 0; }
+}
+
+.station-next-grid small b { display: inline-block; margin-right: .4em; font-weight: inherit; }
